@@ -2,7 +2,7 @@
 
 论文主方法为 **Lean Shared Extent**。冻结 Qwen3-VL 提供二维指代和度量几何先验。用 LiDAR 生成观测等价假设，在候选池内由单层关系 Attention 选择最终框。只训练源域 Verifier，新增 160,705 个可训练参数。
 
-[论文主方法登记](QWEN_PAPER_METHOD.json) · [公开方法主表](studies/3eed_lean_paper_20261129/MAIN_TABLE_ZH.md) · [论文实验](studies/3eed_lean_paper_20261129/PAPER_EXPERIMENTS_ZH.md) · [执行清单](studies/3eed_lean_paper_20261129/CHECKLIST_ZH.md)
+[论文主方法登记](QWEN_PAPER_METHOD.json) · [六方向零样本主表](studies/3eed_formal_external_20261129/MAIN_TABLE_ZH.md) · [外部复现审计](studies/3eed_formal_external_20261129/REPORT_ZH.md) · [论文实验](studies/3eed_lean_paper_20261129/PAPER_EXPERIMENTS_ZH.md) · [执行清单](studies/3eed_lean_paper_20261129/CHECKLIST_ZH.md)
 
 ## 推理入口
 
@@ -24,7 +24,7 @@ prediction = predict(frame, replies)
 
 ## 论文结果
 
-公开 3EED Val 共 9,694 条可用查询。Union 官方 Acc@25 / Acc@50 / mIoU 为 **62.63% / 27.77% / 33.31%**。完整四源矩阵、同查询外部重评与核心消融见[正式论文实验](studies/3eed_lean_paper_20261129/PAPER_EXPERIMENTS_ZH.md)。
+公开 3EED Val 共 9,694 条可用查询。Lean Shared Extent 在六个纯跨平台方向上的官方宏平均 Acc@25 / Acc@50 / mIoU 为 **49.38% / 18.53% / 26.23%**。同域、Union 与外部权重重评见[正式外部比较](studies/3eed_formal_external_20261129/MAIN_TABLE_ZH.md)。
 
 ## 历史射线加顶缩的 Ordinary Validation
 

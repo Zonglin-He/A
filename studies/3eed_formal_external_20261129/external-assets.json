@@ -1,0 +1,42 @@
+{
+  "3EED": {
+    "official_repository": "https://github.com/worldbench/3EED",
+    "paper": "https://project-3eed.github.io/static/images/paper.pdf",
+    "release": "https://huggingface.co/datasets/RRRong/3EED/blob/main/baseline_ckpt_pred.zip",
+    "weight_members": ["final_6384/ckpt_6384.pth"],
+    "released_checkpoint_source": "Union",
+    "official_source_scripts": ["scripts/train_waymo.sh", "scripts/train_drone.sh", "scripts/train_quad.sh", "scripts/train_3eed.sh"],
+    "released_frame_prediction_overlap": {"waymo": 2704, "drone": 2984, "quad": 2928, "total": 8616},
+    "historical_source_models": "R96 checkpoints are not available and the training split used all source recordings, so they do not qualify as matched to the current fit/calibration split."
+  },
+  "SGV-I": {
+    "paper": "https://www.bmva-archive.org.uk/bmvc/2026/assets/papers/01138.pdf",
+    "supplement": "https://www.bmva-archive.org.uk/bmvc/2026/assets/supplemental/01138.zip",
+    "paper_sha256": "8f48dbe432fe33c9cf48d5ee2ac067b6e18c454e10ea0c5a0002b7c47c6ca4fe",
+    "supplement_sha256": "5321aab44b4382b974e64c8ba894d8b6107d98255f38e33da3bde5f191544874",
+    "doi": "10.5244/C.40.279",
+    "implementation": ["OpenPCDet PV-RCNN", "Qwen3-VL-8B-Thinking", "SAM3"],
+    "source_supervision": "PV-RCNN six-class 3D detection supervision",
+    "source_only_table": "Table 4, SGV-I, ST3D++ × and SGV-T ×",
+    "reported_only_zero_shot_acc25_acc50": [[24.27, 14.31], [36.77, 24.25], [16.16, 9.49], [35.01, 27.53], [17.40, 11.41], [14.25, 10.59]],
+    "reported_only_supplement_acc25_acc50": [[81.21, 74.31], [47.90, 44.38], [46.38, 41.56], [85.98, 81.84], [55.94, 54.20], [53.60, 44.38]],
+    "target_adaptation_table": "Table 4, SGV-I + ST3D++ + SGV-T, standalone setting",
+    "reported_only_target_adaptive_acc25_acc50": [[46.85, 28.46], [50.65, 37.67], [77.55, 59.60], [41.70, 35.31], [83.71, 63.77], [48.88, 41.03]],
+    "blocker": "BMVC supplement contains a PDF only. No author SGV inference code, source-specific PV-RCNN checkpoints, detector config or detection-training dataset manifest found. The official paper says the supplementary inference uses Qwen3-VL-8B-Thinking with SAM3 refinement and a detector, so the cached 4B readouts are not that method."
+  },
+  "BUTD-DETR": {
+    "official_repository": "https://github.com/nickgkan/butd_detr",
+    "revision_checked": "10570e0b6826d4a236b18c2c8fac5903866e1c60",
+    "blocker": "Published native checkpoints and span/detection assets are ScanRefer or ReferIt3D. 3EED Appendix B.1 describes a proposal-free outdoor version. The 3EED release includes no separate adapted checkpoint or exact baseline training configuration."
+  },
+  "EDA": {
+    "official_repository": "https://github.com/yanmin-wu/EDA",
+    "revision_checked": "f35d5431c0c7839da394111a530e2ace0d153acf",
+    "blocker": "Official upstream code and weights are for ScanRefer or ReferIt3D. The 3EED release includes no separate outdoor adapter, task checkpoint or decomposed text training assets."
+  },
+  "WildRefer": {
+    "official_repository": "https://github.com/4DVLab/WildRefer",
+    "revision_checked": "ac5172332124cadc072ef4ea23a6f46f56229190",
+    "blocker": "Official upstream scripts and weights target STRefer and LifeRefer, with its native two-frame input protocol. The 3EED-compatible data conversion, frame policy and checkpoints were not found."
+  }
+}
