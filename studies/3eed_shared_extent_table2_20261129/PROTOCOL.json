@@ -1,0 +1,21 @@
+{
+  "method": "shared_extent",
+  "status": "paper_main_method",
+  "candidate_reference_commit": "705b55553b53ca743ecabcc31df22f15a6f7e315",
+  "candidate_entry": "studies/3eed_unified_evidence_20261129/geometry_trial.py:pool",
+  "candidate_options": {"arm": "extent", "audit": false},
+  "qwen": "Two independent reads of frozen Qwen3-VL-4B-Instruct",
+  "binding": "Hierarchical weighted 8-NN forest, top-3 by h^2/e",
+  "recovery": "Retain C_ray/H/A and motor-vehicle eligibility. Share one Selection interval per natural heading for the lower, prior and reference extents. Retain the two rotated hypotheses and original alternate-region construction.",
+  "verifier": {"architecture": "ExtentRanker", "nodes": 14, "edges": 8, "layers": 1, "trainable": 160705,
+               "candidate_cap": 13, "readout": "masked argmax"},
+  "objective": {"target": "softmax of oriented 3D candidate IoU", "loss": "soft-label cross entropy", "temperature": 0.05,
+                "risk": 0, "replacement_threshold": null},
+  "training": {"settings": ["waymo","drone","quad","union"], "seed": 20261128, "epochs": 12, "batch": 96,
+               "updates_per_epoch": 128, "source_views": 5, "optimizer": "AdamW", "learning_rate": 0.0003,
+               "cosine_min_learning_rate": 0.00003, "weight_decay": 0.01, "gradient_clip": 1.0,
+               "budget_each": 147456, "union_per_platform_per_batch": 32},
+  "calibration": "Reuse the official Train recording split. Select the epoch by oriented mIoU on only the internal degraded views.",
+  "replay": "Verify the existing Unified Extent Vehicle checkpoint and all archived predictions. Reuse both Qwen reads and the exact Unified Extent Val candidate banks.",
+  "test": "All 9694 released official 3EED single-object Val queries, with existing exposure. Official Table 2 IoU and supplementary full oriented IoU."
+}
