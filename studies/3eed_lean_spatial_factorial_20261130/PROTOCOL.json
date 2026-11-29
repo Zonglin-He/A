@@ -1,0 +1,22 @@
+{
+  "question": "Does restoring hierarchical regions or PCA orientation improve the unified Lean candidate generator?",
+  "arms": {
+    "A": ["Depth Window", "Qwen + 90 degrees"],
+    "B": ["3D fit-only hierarchy", "Qwen + 90 degrees"],
+    "C": ["Depth Window", "Qwen + per-region PCA"],
+    "D": ["3D fit-only hierarchy", "Qwen + per-region PCA"]
+  },
+  "fixed": "Frozen official Lean key n5g20, two Qwen replies, ground threshold 0.20 m, same reference anchoring, same three extent representatives, 18 candidate cap, same fallback and deduplication",
+  "evidence": "The partition is the existing 4 px cell hash. Fit supplies ground and neighborhood graph, physical support, PCA and region scoring. Selection supplies the first-hit witnesses and verifier features. Audit is associated after regions have been ranked and only measures first-hit changes.",
+  "hierarchy": "Historical 8NN graph and fourth-neighbor-scale weights, minimum spanning forest, stable h^2/e top three. Global first returns in Fit enter the exposure count. The central half of the same Fit window provides the historical five-return admissibility check. No category routing.",
+  "screen": {
+    "cohort": "All frozen recording-disjoint Train calibration: 758 Vehicle, 922 Drone, 781 Quad",
+    "promotion": "Retrain each challenger whose equal-platform official Oracle mIoU or Acc@50 is strictly above A. A criterion based on effect direction only, not significance or target labels.",
+    "bootstrap": "10000 paired recording-cluster draws, resampled within platform",
+    "centers": "Euclidean error for the first proposal, the official-IoU oracle and the best center in each pool. Missing centers excluded with denominator shown.",
+    "timing": "CPU wall duration of the candidate generator with auditing enabled, 8 concurrent workers, cyclic order across arms"
+  },
+  "matched_fit": "Same verified 160705-parameter single-layer relation attention, same soft target cross-entropy at 0.025, seed, five source views, 1536 updates per run and balanced Union. Frozen A verifier and predictions are reused only after exact candidate parity.",
+  "target_eval": "9,694 official single-object query roster, official aligned primary and oriented supplement. Seal all target predictions before scoring. Never use target scores for model or variant selection. All Val recordings have project exposure.",
+  "optional_depth_fallback": "Outside the registered 2x2"
+}
