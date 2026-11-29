@@ -1,6 +1,6 @@
 # S5-pass · Relative Geometric Utility
 
-论文主方法由 **物理假设生成**与**相对几何核验**组成。冻结的 Qwen3-VL-4B 对同一原图和指代做两次独立读出，提供首次二维框及三维尺寸、姿态先验。学习只发生在 Waymo 源域的小型 Verifier。 [论文主方法登记](../../QWEN_PAPER_METHOD.json) · [方法锁](S5_PASS_METHOD_LOCK.json)
+S5-pass 是 ExtentAttention1 的完整架构对照，由 **物理假设生成**与**相对几何核验**组成。冻结的 Qwen3-VL-4B 对同一原图和指代做两次独立读出，提供首次二维框及三维尺寸、姿态先验。学习只发生在 Waymo 源域的小型 Verifier。 [历史 S5-pass 登记](S5_PASS_REGISTRATION.json) · [方法锁](S5_PASS_METHOD_LOCK.json) · [当前论文方法](../3eed_s5_simplification_20261128/METHOD_ZH.md)
 
 ## 物理假设生成
 
@@ -44,4 +44,4 @@ Softmax 在有效候选上计算。查询内减去同一常数 $y_0$ 或 $v_0$ �
 
 S5-pass 有 **428,041** 个训练参数。相对 v2，开发面板两项差值为 +0.26 和 +0.60 pp，两项录制配对 95% 区间均包含零。Mono 的差值为 −0.09 和 0.00 pp。两个面板均为历史复测，训练和阈值标定只用 Waymo。 [配对消融](REPORT_ZH.md) · [聚合结果](results.json)
 
-使用默认论文 CLI，或用 `registered_predictor(read(PAPER_REGISTRATION))` 载入冻结入口。正式入口已在 850 条缓存预测上逐框匹配既有结果。 [复现命令](../../tools/3eed_recovery/README.md) · [验收回执](S5_PASS_PROMOTION_VERIFICATION.json) · [源码](s5_paper_entry.py)
+使用 CLI 的 `--method s5-pass`，或用 `registered_predictor(read(S5_REGISTRATION))` 载入冻结入口。该入口已在 850 条缓存预测上逐框匹配既有结果。 [复现命令](../../tools/3eed_recovery/README.md) · [验收回执](S5_PASS_PROMOTION_VERIFICATION.json) · [源码](s5_paper_entry.py)

@@ -1,5 +1,7 @@
 # S5-pass 后端简化消融
 
+2026-11-29 将 ExtentAttention1 冻结为当前论文主方法，ExtentAnchor8 作为轻量版本，S5-pass 作为完整架构对照。以下保留两轮消融及其限制。 [正式方法](METHOD_ZH.md) · [冻结验收](EXTENT_PROMOTION_VERIFICATION.json)
+
 **可保留的简化候选是 ExtentAnchor8 和 ExtentAttention1。** 前者使用物理区间候选、8 维节点和锚点关系，是删减最多且三套整体点估计均在 2 个百分点容差内的版本。后者保留全连接关系，用单层 Attention 取得更小的整体精度代价。Quad 仍是两者的主要退化来源。
 
 ## 对照协议

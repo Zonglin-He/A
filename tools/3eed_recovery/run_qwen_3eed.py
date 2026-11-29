@@ -28,6 +28,12 @@ ARMS = HISTORIC_ARMS  # Imported by historical study runners.
 # Historical studies bind the Minimal-D registration by exact path and SHA.
 REGISTRATION = ROOT / "QWEN_CURRENT_METHOD.json"
 PAPER_REGISTRATION = ROOT / "QWEN_PAPER_METHOD.json"
+S5_REGISTRATION = STUDIES / "3eed_minimal_verifier_20261128/S5_PASS_REGISTRATION.json"
+LIGHT_REGISTRATION = STUDIES / "3eed_s5_simplification_20261128/EXTENT_ANCHOR8_REGISTRATION.json"
+PREDICTION_REGISTRATIONS = {
+    "paper": PAPER_REGISTRATION, "extent-anchor8": LIGHT_REGISTRATION,
+    "s5-pass": S5_REGISTRATION, "minimal-d": REGISTRATION,
+}
 INPUT_FIELDS = {"uid", "target", "text", "rgb", "points", "calibration", "suffix", "seed"}
 CAMERA_FIELDS = {"image_intrinsic", "image_extrinsic", "camera_distortion"}
 
@@ -109,7 +115,7 @@ def registered_predictor(method, *, verifier_weights=None):
             raise ValueError(f"Verifier checkpoint SHA-256 differs from the method lock: {path_override}")
         kwargs["checkpoint"] = str(path_override.resolve())
     elif verifier_weights is not None:
-        raise ValueError("--verifier-weights requires the paper method")
+        raise ValueError("--verifier-weights requires a method with a registered Verifier")
 
     directory = str(path.parent)
     sys.path.insert(0, directory)
@@ -119,7 +125,11 @@ def registered_predictor(method, *, verifier_weights=None):
         sys.path.remove(directory)
     if Path(module.__file__).resolve() != path.resolve():
         raise ValueError("The registered prediction module was not loaded")
-    return partial(getattr(module, entry["function"]), **kwargs)
+    reader = partial(getattr(module, entry["function"]), **kwargs)
+    if "batch_function" in entry:
+        reader.batch_predict = partial(getattr(module, entry["batch_function"]), **kwargs)
+        reader.batch_size = entry["batch_size"]
+    return reader
 
 
 def input_frames(manifest):
@@ -154,8 +164,8 @@ def predict(args):
     frames = list(input_frames(args.manifest).values())
     if len(frames) % 2:
         raise ValueError("An even number of descriptions is required for complete four-query batches")
-    paper = getattr(args, "method", "paper") == "paper"
-    registration_bytes = (PAPER_REGISTRATION if paper else REGISTRATION).read_bytes()
+    registration = PREDICTION_REGISTRATIONS[getattr(args, "method", "paper")]
+    registration_bytes = registration.read_bytes()
     method = json.loads(registration_bytes)
     baseline = read(REGISTRATION)
     _, previous = height_2d_registration(baseline)
@@ -168,14 +178,17 @@ def predict(args):
 
     old_2d = registered_predictor(previous)
     minimal_d = registered_predictor(baseline)
-    current = registered_predictor(method, verifier_weights=getattr(args, "verifier_weights", None)) if paper else None
-    if not paper and getattr(args, "verifier_weights", None) is not None:
-        raise ValueError("--verifier-weights requires the paper method")
+    weights = getattr(args, "verifier_weights", None)
+    current = None if registration == REGISTRATION else registered_predictor(method, verifier_weights=weights)
+    if current is None and weights is not None:
+        raise ValueError("--verifier-weights requires a method with a registered Verifier")
     arms = (*HISTORIC_ARMS, previous["method"], baseline["method"])
     checkpoint_receipt = {}
-    if paper:
+    if current is not None:
         arms = (*arms, method["method"])
         checkpoint_receipt["verifier_checkpoint_sha256"] = read(checked_file(method["method_lock"]))["checkpoint"]["sha256"]
+        if hasattr(current, "batch_predict"):
+            checkpoint_receipt["verifier_batch_size"] = current.batch_size
 
     started = perf_counter()
     files = {Path(frame[field]) for frame in frames for field in ("rgb", "points", "calibration")}
@@ -184,6 +197,20 @@ def predict(args):
         frame["rgb_sha"] = hashes[frame["rgb"]]
     args.output.mkdir(parents=True, mode=0o700)
     rows = []
+    pending = []
+
+    def finish_batch():
+        if current is None:
+            primary = [()] * len(pending)
+        elif hasattr(current, "batch_predict"):
+            primary = [(value,) for value in current.batch_predict([(f, r, a) for f, r, a, _ in pending])]
+        else:
+            primary = [(current(frame, replies, baseline=anchor),) for frame, replies, anchor, _ in pending]
+        for (frame, replies, _, predictions), value in zip(pending, primary, strict=True):
+            rows.append(dict(uid=frame["uid"], target=frame["target"], replies=replies,
+                             predictions=dict(zip(arms, (*predictions, *value), strict=True))))
+        pending.clear()
+
     with torch.inference_mode():
         processor, model, limit = load_model(args.model_dir)
         for start in range(0, len(frames), 2):
@@ -200,12 +227,11 @@ def predict(args):
                     old_2d(frame, replies),
                     anchor,
                 )
-                if current is not None:
-                    predictions = (*predictions, current(frame, replies, baseline=anchor))
-                rows.append(dict(uid=frame["uid"], target=frame["target"], replies=replies,
-                                 predictions=dict(zip(arms, predictions, strict=True))))
-            if start == 0 or len(rows) % 128 == 0 or len(rows) == len(frames):
-                print(f"Predicted {len(rows)}/{len(frames)} descriptions", flush=True)
+                pending.append((frame, replies, anchor, predictions))
+            if len(pending) == getattr(current, "batch_size", 2) or start + 2 == len(frames):
+                finish_batch()
+                if start == 0 or len(rows) % 128 == 0 or len(rows) == len(frames):
+                    print(f"Predicted {len(rows)}/{len(frames)} descriptions", flush=True)
 
     payload = args.output / "predictions.json"
     publish(payload, rows)
@@ -248,13 +274,18 @@ def score(args):
         if extent["method"] != control["method"]:
             raise ValueError("The archived extent-plus-2D method differs from its registration")
         registered_arms[digest(extent_path)] = ((*old_arms, extent["method"]), extent["method"])
-    new = read(PAPER_REGISTRATION)
-    paper_sha = digest(PAPER_REGISTRATION)
-    registered_arms[paper_sha] = ((*current_arms, new["method"]), new["method"])
-    if seal["method_sha256"] == paper_sha:
-        checkpoint = read(checked_file(new["method_lock"]))["checkpoint"]
-        if seal.get("verifier_checkpoint_sha256") != checkpoint["sha256"]:
-            raise ValueError("Verifier checkpoint in the prediction seal differs from the method lock")
+    for path in (PAPER_REGISTRATION, LIGHT_REGISTRATION, S5_REGISTRATION):
+        registered = read(path)
+        sha = digest(path)
+        name = registered["method"]
+        registered_arms[sha] = ((*current_arms, name), name)
+        if seal["method_sha256"] == sha:
+            checkpoint = read(checked_file(registered["method_lock"]))["checkpoint"]
+            if seal.get("verifier_checkpoint_sha256") != checkpoint["sha256"]:
+                raise ValueError("Verifier checkpoint in the prediction seal differs from the method lock")
+            entry = registered["prediction_entry"]
+            if "batch_size" in entry and seal.get("verifier_batch_size") != entry["batch_size"]:
+                raise ValueError("Verifier batch size in the prediction seal differs from the method lock")
     arms = tuple(seal.get("arms", HISTORIC_ARMS))
     expected = registered_arms.get(seal["method_sha256"])
     if (expected is None or arms != expected[0]
@@ -326,7 +357,7 @@ def main():
     subparsers = parser.add_subparsers(dest="phase", required=True)
     infer = subparsers.add_parser("predict")
     infer.add_argument("--model-dir", required=True, type=Path)
-    infer.add_argument("--method", choices=("paper", "minimal-d"), default="paper")
+    infer.add_argument("--method", choices=PREDICTION_REGISTRATIONS, default="paper")
     infer.add_argument("--verifier-weights", type=Path)
     evaluate = subparsers.add_parser("score")
     evaluate.add_argument("--run", required=True, type=Path)
