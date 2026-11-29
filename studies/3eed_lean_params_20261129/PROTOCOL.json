@@ -1,0 +1,12 @@
+{
+  "parent": "Width-calibrated Lean Shared Extent, alpha = 0.8",
+  "geometry": {
+    "grid": {"minimum_support": [5,8,12], "foreground_m": [0.10,0.20,0.30]},
+    "criterion": "Maximize official Oracle Acc@50 on clean recording-disjoint Train calibration. Break ties by Oracle mIoU, fewer Qwen fallbacks, then proximity to the original geometry. Union is platform-macro. Single-source settings use only their source calibration."
+  },
+  "verifier": {
+    "temperatures": [0.025,0.05,0.10],
+    "criterion": "After geometry is locked, train the three temperatures using the original four matched budgets, checkpoint selection and source-only views. Pick on official clean source-calibration Acc@50 of the selected box, then mIoU, then proximity to 0.05. Union uses platform macro. Reuse the exact prior checkpoint when both geometry and temperature match."
+  },
+  "test": "Lock geometry, temperature and checkpoint before Val scoring. Score full released official 9694 single-object Val. Report official and oriented metrics and a recording-cluster paired bootstrap versus the width-only release. Do not tune on Val. No new Qwen calls or architecture changes."
+}
