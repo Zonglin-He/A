@@ -1,0 +1,21 @@
+{
+  "method": "tree_direct",
+  "display_name": "Hierarchical Binding + Unified Construction + Direct Ranking",
+  "status": "frozen_minimal_paper_candidate",
+  "candidate_reference_commit": "32e530e1e381c76f35cc10b9b1ff3389a7743107",
+  "extent_table2_reference_commit": "cbd703386f4be3e43eb743a606e145a5ec412871",
+  "qwen": "Qwen3-VL-4B-Instruct, frozen paired reads from verified Table 2 cache",
+  "generator": {"tree": true, "protected": false, "candidate_cap": 13},
+  "verifier": {"class": "ExtentRanker", "trainable_parameters": 160705, "readout": "masked argmax"},
+  "objective": {"target": "oriented 3D candidate IoU", "loss": "listwise KL", "temperature": 0.05, "risk": 0.0},
+  "train": {"seed": 20261128, "epochs": 12, "steps_per_epoch": 128, "batch_size": 96, "views_per_query": 5,
+            "optimizer": "AdamW", "learning_rate": 0.0003, "cosine_min_learning_rate": 0.00003,
+            "weight_decay": 0.01, "gradient_clip": 1.0},
+  "source_settings": ["waymo", "drone", "quad", "union"],
+  "source_split": "Same published official Train membership, recording split and five source-only views as frozen Table 2",
+  "union": "32 views per platform per step, equal 147456 total presentations to each single-domain run",
+  "checkpoint_selection": "Highest source-internal degraded-view oriented mIoU among the 12 fixed epochs, earlier on ties",
+  "vehicle_replay": "Reuse the signed Vehicle tree_direct model and verify every target box against its archived prediction",
+  "targets": "All 9694 released official single-object Val examples on Vehicle, Drone, and Quadruped. Previously exposed as development evidence.",
+  "scoring": "Original Table 2 adapter and seven-field GT, plus true oriented-box IoU. Score after all checkpoint and target prediction seals."
+}

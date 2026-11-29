@@ -1,0 +1,12 @@
+{
+  "frozen_control": "tree_direct at 32e530e1e381c76f35cc10b9b1ff3389a7743107, Vehicle-only",
+  "scope": "Two paired hypothesis-generation ablations on all 9694 public 3EED Table 2 Val queries",
+  "unified_extent": "Keep the registered evidence paths, hierarchy, held-fit rules, primary region, 90-degree orientations and low-evidence reference. For each natural heading use one Selection interval to emit prior, minimum and reference; rotated headings keep the projected prior; alternate regions keep the reference. First-hit-compatible finite candidates only.",
+  "unified_evidence": "Apply the same interval generator to every semantic class. One Fit-only tree. A physical region provides anchored hypotheses; positive Selection hits permit extent projection. In the absence of a region use central-depth recovery with the existing five-return admission, then upright Qwen. Preserve the 90-degree headings on the primary and project the prior with each alternate region's own Selection.",
+  "audit": "Partition-2 held-out returns never enter either trial's interval or scoring features. Independently compare candidate first hits with its own reference only where binding used the fit-only sample; for Unified Extent that excludes the old H/A full-sample branches. Report coverage and changed depths. Audit results cannot gate predictions.",
+  "source": "Each arm trains on the same official Vehicle-only recording split and five source views as the frozen model. Independent 1536-step training, same ExtentRanker and hyperparameters. Choose epoch by internal degraded-view calibration mIoU.",
+  "loss": "Soft-label cross-entropy with the identical masked softmax(IoU / .05) target. Verify the model-independent entropy difference and logit-gradient parity with registered risk=0 KL.",
+  "candidate_cap": 13,
+  "inference": "Two cached Qwen reads, 14 node features, 8 edge features, one Attention layer and masked argmax",
+  "evaluator": "Official Table 2 plus oriented 3D IoU. Read Val boxes and target class only after sealing all predictions. This Val was previously exposed."
+}
