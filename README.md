@@ -1,5 +1,13 @@
 # Qwen 单帧三维指代
 
+## 当前论文主方法候选
+
+**Lean Shared Extent · 层次绑定与 Qwen/PCA（D）** 已在 9,694 条历史曝光的公开 Val 查询上完成四源评估。六方向等权官方 Acc@25 / Acc@50 / mIoU 为 **57.48% / 26.86% / 30.68%**。新候选使用 Fit-only 层次支持、逐区域双朝向和统一观测等价构框。最近的深度窗回退是独立对照。
+
+[候选登记](QWEN_PAPER_CANDIDATE.json) · [深度窗回退对照及四源矩阵](studies/3eed_lean_depth_fallback_20261130/REPORT_ZH.md) · [候选推理入口](studies/3eed_lean_depth_fallback_20261130/README.md)
+
+## 已归档的 Lean A 论文版本
+
 论文主方法为 **Lean Shared Extent**。冻结 Qwen3-VL 提供二维指代和度量几何先验。用 LiDAR 生成观测等价假设，在候选池内由单层关系 Attention 选择最终框。只训练源域 Verifier，新增 160,705 个可训练参数。
 
 [论文主方法登记](QWEN_PAPER_METHOD.json) · [公开方法主表](studies/3eed_lean_paper_20261129/MAIN_TABLE_ZH.md) · [论文实验](studies/3eed_lean_paper_20261129/PAPER_EXPERIMENTS_ZH.md) · [执行清单](studies/3eed_lean_paper_20261129/CHECKLIST_ZH.md)
