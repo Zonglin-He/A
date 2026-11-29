@@ -1,0 +1,19 @@
+{
+  "baseline": "Shared Extent pinned at 2e29b78857866d56bb90ca4f680838101c8bc7cd",
+  "quantile_ground": {
+    "quantile": 0.2,
+    "support": "Lowest return per occupied 1 m horizontal cell, matching the RANSAC ground input.",
+    "solver": "Exact linear-programming dual of pinball regression, HiGHS dual simplex, one solver thread.",
+    "safeguards": "Require a full-rank horizontal design and retain the original 25-degree slope validity limit. No RANSAC consensus tests. The foreground cutoff remains 0.20 m."
+  },
+  "voxel_binding": {
+    "width_m": 0.4,
+    "connectivity": 26,
+    "association": "Map visible returns to the component of their occupied voxel. Fit points form the components; Selection and Audit are lookup-only. Keep the original central and support admission tests, with Top 3 by h^2/e and stable component-order ties.",
+    "safeguards": "RANSAC ground estimation, 0.20 m foreground removal, and fallback rules are reused."
+  },
+  "design": "Evaluate two independent replacements, no joint variant. Each uses the same Qwen cache, sample views, candidate generator, shared first-return projection, and direct ExtentRanker argmax as Shared Extent.",
+  "training": "Vehicle-only, Drone-only, Quadruped-only and balanced Union. Five fixed source views, soft-label cross entropy at temperature 0.05, shared recording calibration split, 1536 updates and 96 views per step.",
+  "testing": "On the released 9694-query official single-object 3EED Val. Use official and supplementary oriented evaluator. Label-free candidate banks and predictions are sealed before evaluation. Both parameter choices fixed before validation; no search on Val.",
+  "timing": "Same 40 label-free Val queries per platform as prior-depth study. Compare serial CPU candidate generation with alternating order. Do not include VLM or Verifier latency."
+}
