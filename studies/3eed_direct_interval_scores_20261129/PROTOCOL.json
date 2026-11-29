@@ -1,0 +1,12 @@
+{
+  "design": "Score-only comparison on the frozen Direct Search pool. Keep the ground fit, both candidate extent and yaw priors, lattice, camera-proxy rays and deterministic 128-ray cap, projection IoU, and tie-break. Reuse frozen Qwen replies.",
+  "scores": {
+    "first_hit": "abs(z-entry), reproducing the frozen paper method",
+    "interval": "max(entry-z,z-exit,0), the distance from the optical return to the closed box interval",
+    "half_interval": "0.5 * (abs(z-entry) + max(entry-z,z-exit,0)), a fixed midpoint control retaining some preference for the visible near surface"
+  },
+  "common": "Each residual uses the frozen exp(-e/0.30m), averages over all selected rays, gives misses zero weight, multiplies by the same image AABB IoU, and breaks ties by image IoU and then frozen candidate order.",
+  "source_choice": "Use the fixed recording-disjoint Vehicle calibration members of official Train. Nominate the variant with highest official Acc@50 among variants with positive official Acc@50 and mIoU changes relative to First Hit. Freeze this nomination before reading validation labels. Report all locked arms as diagnostics.",
+  "test": "All released 9694 3EED Val queries. Report official and oriented Acc@25, Acc@50, mIoU, paired threshold rescues and regressions, and recording-resampled pooled 95% intervals. Val has historical exposure. No changes to the paper registration unless a separate promotion is requested.",
+  "compute": "No Qwen calls, learned parameters, new candidate generation on Val, or target tuning."
+}
