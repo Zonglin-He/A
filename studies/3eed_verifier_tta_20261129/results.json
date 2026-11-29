@@ -1,0 +1,1727 @@
+{
+  "method": "s5_pass",
+  "source": {
+    "source_only": true,
+    "code": {
+      "PROTOCOL_ZH.md": "5e088ad86581338be883035f18808f089dd4c1921009a883f330f3bb7aefe2f6",
+      "observations.py": "2e64992f2d725c499243a5e901c9b815a0f86380b16e55d859cd8376ac9182c5",
+      "banks.py": "2f11b6dd698caa7a58eeed390fbdb891533bb310f66ec5d606854cdc9699c1cc",
+      "adapt.py": "2133c189eea575fe649728e90f9f624af8ce88e526987d0e0eb66709a56896dc",
+      "run_tta.py": "c9701e68fa2588bcca2bea654c5de0bfe9e7fd0cd93071387f9fc3946c2c1fb5"
+    },
+    "model": {
+      "registration": "15741eed8e1d3d3f230257067baf837631d529a9e66a36a5ae252119b1bd5e4f",
+      "checkpoint": "e44a31c9a3e5cc1f62af7a13b2c396e9cf496754a260bd64d04ae2e088252789",
+      "cap": 13
+    },
+    "threshold": 0.09659984707832336,
+    "gate": 2,
+    "gate_params": [
+      8,
+      0.075
+    ],
+    "gate_coverage_met": true,
+    "gate_options": [
+      {
+        "views": 2370,
+        "supported_views": 558,
+        "supported_queries": 257,
+        "pairs": 8645,
+        "decisive_pairs": 7670,
+        "decisive_views": 519,
+        "pair_accuracy": 0.775619295958279,
+        "query_mean_accuracy": 0.7630762200375505
+      },
+      {
+        "views": 2370,
+        "supported_views": 503,
+        "supported_queries": 243,
+        "pairs": 7465,
+        "decisive_pairs": 6702,
+        "decisive_views": 471,
+        "pair_accuracy": 0.7924500149209192,
+        "query_mean_accuracy": 0.7826495174858956
+      },
+      {
+        "views": 2370,
+        "supported_views": 441,
+        "supported_queries": 225,
+        "pairs": 6135,
+        "decisive_pairs": 5593,
+        "decisive_views": 417,
+        "pair_accuracy": 0.8161988199535133,
+        "query_mean_accuracy": 0.815610150893253
+      }
+    ],
+    "calibration": {
+      "Entropy": {
+        "lr": 0.001,
+        "grid": {
+          "0.001": {
+            "n": 2370,
+            "miou": 40.08732279038712,
+            "acc50": 45.61181434599156,
+            "delta_miou": 0.0,
+            "delta_acc50": 0.0,
+            "update": 983,
+            "changes": 0
+          },
+          "0.01": {
+            "n": 2370,
+            "miou": 40.086620958851796,
+            "acc50": 45.61181434599156,
+            "delta_miou": -0.0007018315353161385,
+            "delta_acc50": 0.0,
+            "update": 983,
+            "changes": 3
+          },
+          "0.05": {
+            "n": 2370,
+            "miou": 40.0669606085551,
+            "acc50": 45.61181434599156,
+            "delta_miou": -0.02036218183201798,
+            "delta_acc50": 0.0,
+            "update": 983,
+            "changes": 17
+          },
+          "0.2": {
+            "n": 2370,
+            "miou": 40.046213422612006,
+            "acc50": 45.48523206751055,
+            "delta_miou": -0.04110936777511574,
+            "delta_acc50": -0.12658227848101267,
+            "update": 983,
+            "changes": 39
+          }
+        }
+      },
+      "Consistency": {
+        "lr": 0.001,
+        "grid": {
+          "0.001": {
+            "n": 2370,
+            "miou": 40.08732279038712,
+            "acc50": 45.61181434599156,
+            "delta_miou": 0.0,
+            "delta_acc50": 0.0,
+            "update": 983,
+            "changes": 0
+          },
+          "0.01": {
+            "n": 2370,
+            "miou": 40.08732279038712,
+            "acc50": 45.61181434599156,
+            "delta_miou": 0.0,
+            "delta_acc50": 0.0,
+            "update": 983,
+            "changes": 0
+          },
+          "0.05": {
+            "n": 2370,
+            "miou": 40.08505606617346,
+            "acc50": 45.61181434599156,
+            "delta_miou": -0.002266724213662007,
+            "delta_acc50": 0.0,
+            "update": 983,
+            "changes": 1
+          },
+          "0.2": {
+            "n": 2370,
+            "miou": 40.080273344761544,
+            "acc50": 45.61181434599156,
+            "delta_miou": -0.007049445625573674,
+            "delta_acc50": 0.0,
+            "update": 983,
+            "changes": 7
+          }
+        }
+      },
+      "Preference": {
+        "lr": 0.001,
+        "grid": {
+          "0.001": {
+            "n": 2370,
+            "miou": 40.09266401804702,
+            "acc50": 45.61181434599156,
+            "delta_miou": 0.005341227659906938,
+            "delta_acc50": 0.0,
+            "update": 967,
+            "changes": 1
+          },
+          "0.01": {
+            "n": 2370,
+            "miou": 40.09247592386724,
+            "acc50": 45.61181434599156,
+            "delta_miou": 0.005153133480122464,
+            "delta_acc50": 0.0,
+            "update": 967,
+            "changes": 2
+          },
+          "0.05": {
+            "n": 2370,
+            "miou": 40.072674170517764,
+            "acc50": 45.61181434599156,
+            "delta_miou": -0.014648619869352413,
+            "delta_acc50": 0.0,
+            "update": 967,
+            "changes": 17
+          },
+          "0.2": {
+            "n": 2370,
+            "miou": 38.634590727307824,
+            "acc50": 42.742616033755276,
+            "delta_miou": -1.4527320630792904,
+            "delta_acc50": -2.869198312236287,
+            "update": 967,
+            "changes": 150
+          }
+        }
+      },
+      "Observable": {
+        "lr": 0.05,
+        "grid": {
+          "0.001": {
+            "n": 2370,
+            "miou": 40.08732279038712,
+            "acc50": 45.61181434599156,
+            "delta_miou": 0.0,
+            "delta_acc50": 0.0,
+            "update": 441,
+            "changes": 0
+          },
+          "0.01": {
+            "n": 2370,
+            "miou": 40.087134696207336,
+            "acc50": 45.61181434599156,
+            "delta_miou": -0.00018809417978447293,
+            "delta_acc50": 0.0,
+            "update": 441,
+            "changes": 1
+          },
+          "0.05": {
+            "n": 2370,
+            "miou": 40.08836289919513,
+            "acc50": 45.61181434599156,
+            "delta_miou": 0.0010401088080230325,
+            "delta_acc50": 0.0,
+            "update": 441,
+            "changes": 4
+          },
+          "0.2": {
+            "n": 2370,
+            "miou": 39.81071284207738,
+            "acc50": 45.10548523206751,
+            "delta_miou": -0.27660994830973534,
+            "delta_acc50": -0.5063291139240507,
+            "update": 441,
+            "changes": 37
+          }
+        }
+      }
+    },
+    "source_metrics": {
+      "calibration": {
+        "Frozen": {
+          "n": 2370,
+          "miou": 40.08732279038712,
+          "acc50": 45.61181434599156,
+          "delta_miou": 0.0,
+          "delta_acc50": 0.0,
+          "update": 0,
+          "changes": 0
+        },
+        "Entropy": {
+          "n": 2370,
+          "miou": 40.08732279038712,
+          "acc50": 45.61181434599156,
+          "delta_miou": 0.0,
+          "delta_acc50": 0.0,
+          "update": 983,
+          "changes": 0
+        },
+        "Consistency": {
+          "n": 2370,
+          "miou": 40.08732279038712,
+          "acc50": 45.61181434599156,
+          "delta_miou": 0.0,
+          "delta_acc50": 0.0,
+          "update": 983,
+          "changes": 0
+        },
+        "Preference": {
+          "n": 2370,
+          "miou": 40.09266401804702,
+          "acc50": 45.61181434599156,
+          "delta_miou": 0.005341227659906938,
+          "delta_acc50": 0.0,
+          "update": 967,
+          "changes": 1
+        },
+        "Observable": {
+          "n": 2370,
+          "miou": 40.08836289919513,
+          "acc50": 45.61181434599156,
+          "delta_miou": 0.0010401088080230325,
+          "delta_acc50": 0.0,
+          "update": 441,
+          "changes": 4
+        }
+      },
+      "check": {
+        "Frozen": {
+          "n": 1470,
+          "miou": 42.0939126318666,
+          "acc50": 48.57142857142857,
+          "delta_miou": 0.0,
+          "delta_acc50": 0.0,
+          "update": 0,
+          "changes": 0
+        },
+        "Entropy": {
+          "n": 1470,
+          "miou": 42.0939126318666,
+          "acc50": 48.57142857142857,
+          "delta_miou": 0.0,
+          "delta_acc50": 0.0,
+          "update": 654,
+          "changes": 0
+        },
+        "Consistency": {
+          "n": 1470,
+          "miou": 42.0939126318666,
+          "acc50": 48.57142857142857,
+          "delta_miou": 0.0,
+          "delta_acc50": 0.0,
+          "update": 650,
+          "changes": 0
+        },
+        "Preference": {
+          "n": 1470,
+          "miou": 42.0939126318666,
+          "acc50": 48.57142857142857,
+          "delta_miou": 0.0,
+          "delta_acc50": 0.0,
+          "update": 634,
+          "changes": 0
+        },
+        "Observable": {
+          "n": 1470,
+          "miou": 42.08864873056318,
+          "acc50": 48.57142857142857,
+          "delta_miou": -0.005263901303432477,
+          "delta_acc50": 0.0,
+          "update": 264,
+          "changes": 4
+        }
+      },
+      "check_clean": {
+        "Frozen": {
+          "n": 294,
+          "miou": 58.642775233224754,
+          "acc50": 76.19047619047619,
+          "delta_miou": 0.0,
+          "delta_acc50": 0.0,
+          "update": 0,
+          "changes": 0
+        },
+        "Entropy": {
+          "n": 294,
+          "miou": 58.642775233224754,
+          "acc50": 76.19047619047619,
+          "delta_miou": 0.0,
+          "delta_acc50": 0.0,
+          "update": 198,
+          "changes": 0
+        },
+        "Consistency": {
+          "n": 294,
+          "miou": 58.642775233224754,
+          "acc50": 76.19047619047619,
+          "delta_miou": 0.0,
+          "delta_acc50": 0.0,
+          "update": 197,
+          "changes": 0
+        },
+        "Preference": {
+          "n": 294,
+          "miou": 58.642775233224754,
+          "acc50": 76.19047619047619,
+          "delta_miou": 0.0,
+          "delta_acc50": 0.0,
+          "update": 197,
+          "changes": 0
+        },
+        "Observable": {
+          "n": 294,
+          "miou": 58.64422649358967,
+          "acc50": 76.19047619047619,
+          "delta_miou": 0.0014512603649138394,
+          "delta_acc50": 0.0,
+          "update": 124,
+          "changes": 3
+        }
+      },
+      "check_degraded": {
+        "Frozen": {
+          "n": 1176,
+          "miou": 37.956696981527074,
+          "acc50": 41.66666666666667,
+          "delta_miou": 0.0,
+          "delta_acc50": 0.0,
+          "update": 0,
+          "changes": 0
+        },
+        "Entropy": {
+          "n": 1176,
+          "miou": 37.956696981527074,
+          "acc50": 41.66666666666667,
+          "delta_miou": 0.0,
+          "delta_acc50": 0.0,
+          "update": 456,
+          "changes": 0
+        },
+        "Consistency": {
+          "n": 1176,
+          "miou": 37.956696981527074,
+          "acc50": 41.66666666666667,
+          "delta_miou": 0.0,
+          "delta_acc50": 0.0,
+          "update": 453,
+          "changes": 0
+        },
+        "Preference": {
+          "n": 1176,
+          "miou": 37.956696981527074,
+          "acc50": 41.66666666666667,
+          "delta_miou": 0.0,
+          "delta_acc50": 0.0,
+          "update": 437,
+          "changes": 0
+        },
+        "Observable": {
+          "n": 1176,
+          "miou": 37.949754289806556,
+          "acc50": 41.66666666666667,
+          "delta_miou": -0.006942691720519057,
+          "delta_acc50": 0.0,
+          "update": 140,
+          "changes": 1
+        }
+      }
+    },
+    "source_reliability": {
+      "calibration": {
+        "Preference": {
+          "views": 2370,
+          "supported_views": 967,
+          "supported_queries": 301,
+          "pairs": 22775,
+          "decisive_pairs": 19396,
+          "decisive_views": 889,
+          "pair_accuracy": 0.6925139203959579,
+          "query_mean_accuracy": 0.6758824739470668
+        },
+        "Observable": {
+          "views": 2370,
+          "supported_views": 441,
+          "supported_queries": 225,
+          "pairs": 6135,
+          "decisive_pairs": 5593,
+          "decisive_views": 417,
+          "pair_accuracy": 0.8161988199535133,
+          "query_mean_accuracy": 0.815610150893253
+        },
+        "recordings": 54,
+        "equivalent_pairs": 5556
+      },
+      "check": {
+        "Preference": {
+          "views": 1470,
+          "supported_views": 634,
+          "supported_queries": 198,
+          "pairs": 14981,
+          "decisive_pairs": 12731,
+          "decisive_views": 584,
+          "pair_accuracy": 0.6694682271620453,
+          "query_mean_accuracy": 0.6556281680854855
+        },
+        "Observable": {
+          "views": 1470,
+          "supported_views": 264,
+          "supported_queries": 141,
+          "pairs": 3510,
+          "decisive_pairs": 2987,
+          "decisive_views": 235,
+          "pair_accuracy": 0.8158687646468028,
+          "query_mean_accuracy": 0.8002621448039405
+        },
+        "recordings": 32,
+        "equivalent_pairs": 3851
+      },
+      "check_clean": {
+        "Preference": {
+          "views": 294,
+          "supported_views": 197,
+          "supported_queries": 197,
+          "pairs": 5274,
+          "decisive_pairs": 4750,
+          "decisive_views": 190,
+          "pair_accuracy": 0.6776842105263158,
+          "query_mean_accuracy": 0.6580475248151618
+        },
+        "Observable": {
+          "views": 294,
+          "supported_views": 124,
+          "supported_queries": 124,
+          "pairs": 1766,
+          "decisive_pairs": 1618,
+          "decisive_views": 118,
+          "pair_accuracy": 0.8386897404202719,
+          "query_mean_accuracy": 0.8230821888952589
+        },
+        "recordings": 32,
+        "equivalent_pairs": 855
+      },
+      "check_degraded": {
+        "Preference": {
+          "views": 1176,
+          "supported_views": 437,
+          "supported_queries": 177,
+          "pairs": 9707,
+          "decisive_pairs": 7981,
+          "decisive_views": 394,
+          "pair_accuracy": 0.6645783736373888,
+          "query_mean_accuracy": 0.6544614732158445
+        },
+        "Observable": {
+          "views": 1176,
+          "supported_views": 140,
+          "supported_queries": 88,
+          "pairs": 1744,
+          "decisive_pairs": 1369,
+          "decisive_views": 117,
+          "pair_accuracy": 0.7888970051132214,
+          "query_mean_accuracy": 0.7772470576007305
+        },
+        "recordings": 32,
+        "equivalent_pairs": 2996
+      }
+    },
+    "source_bank": "e2987ce59e123f281da906f5362dea9d89d19a8e5e54e654abeda870c248830d",
+    "seconds": 2.4627106780098984
+  },
+  "target": {
+    "development": {
+      "panels": {
+        "overall": {
+          "n": 665,
+          "recordings": 117,
+          "metrics": {
+            "Frozen": {
+              "miou": 38.103368093307324,
+              "acc50": 40.150375939849624,
+              "delta_miou": 0.0,
+              "delta_acc50": 0.0,
+              "miou_ci": [
+                0.0,
+                0.0
+              ],
+              "acc50_ci": [
+                0.0,
+                0.0
+              ],
+              "rescue": 0,
+              "harm": 0
+            },
+            "Entropy": {
+              "miou": 38.103368093307324,
+              "acc50": 40.150375939849624,
+              "delta_miou": 0.0,
+              "delta_acc50": 0.0,
+              "miou_ci": [
+                0.0,
+                0.0
+              ],
+              "acc50_ci": [
+                0.0,
+                0.0
+              ],
+              "rescue": 0,
+              "harm": 0
+            },
+            "Consistency": {
+              "miou": 38.103368093307324,
+              "acc50": 40.150375939849624,
+              "delta_miou": 0.0,
+              "delta_acc50": 0.0,
+              "miou_ci": [
+                0.0,
+                0.0
+              ],
+              "acc50_ci": [
+                0.0,
+                0.0
+              ],
+              "rescue": 0,
+              "harm": 0
+            },
+            "Preference": {
+              "miou": 38.103996491289536,
+              "acc50": 40.150375939849624,
+              "delta_miou": 0.0006283979822133281,
+              "delta_acc50": 0.0,
+              "miou_ci": [
+                0.0,
+                0.0019316702226742518
+              ],
+              "acc50_ci": [
+                0.0,
+                0.0
+              ],
+              "rescue": 0,
+              "harm": 0
+            },
+            "Observable": {
+              "miou": 38.079899357917185,
+              "acc50": 40.0,
+              "delta_miou": -0.023468735390143818,
+              "delta_acc50": -0.15037593984962405,
+              "miou_ci": [
+                -0.061986367672821494,
+                0.015657792263490924
+              ],
+              "acc50_ci": [
+                -0.30627871362940273,
+                0.0
+              ],
+              "rescue": 0,
+              "harm": 1
+            }
+          },
+          "eligible": 315,
+          "ray_queries": 314,
+          "rays": 21235,
+          "equivalent_pairs": 1944,
+          "updates": {
+            "Entropy": 315,
+            "Consistency": 315,
+            "Preference": 311,
+            "Observable": 149
+          },
+          "changes": {
+            "Entropy": 0,
+            "Consistency": 0,
+            "Preference": 1,
+            "Observable": 3
+          },
+          "changed_same_iou": {
+            "Entropy": 0,
+            "Consistency": 0,
+            "Preference": 0,
+            "Observable": 0
+          },
+          "pairs": {
+            "preference": {
+              "views": 665,
+              "supported_views": 311,
+              "supported_queries": 311,
+              "pairs": 7634,
+              "decisive_pairs": 5684,
+              "decisive_views": 247,
+              "pair_accuracy": 0.6845531315974666,
+              "query_mean_accuracy": 0.6653191839673183
+            },
+            "observable": {
+              "views": 665,
+              "supported_views": 149,
+              "supported_queries": 149,
+              "pairs": 2258,
+              "decisive_pairs": 1869,
+              "decisive_views": 128,
+              "pair_accuracy": 0.8180845371856608,
+              "query_mean_accuracy": 0.8140848372075711
+            }
+          }
+        },
+        "drone": {
+          "n": 192,
+          "recordings": 2,
+          "metrics": {
+            "Frozen": {
+              "miou": 28.940719668394088,
+              "acc50": 29.166666666666668,
+              "delta_miou": 0.0,
+              "delta_acc50": 0.0,
+              "miou_ci": [
+                0.0,
+                0.0
+              ],
+              "acc50_ci": [
+                0.0,
+                0.0
+              ],
+              "rescue": 0,
+              "harm": 0
+            },
+            "Entropy": {
+              "miou": 28.940719668394088,
+              "acc50": 29.166666666666668,
+              "delta_miou": 0.0,
+              "delta_acc50": 0.0,
+              "miou_ci": [
+                0.0,
+                0.0
+              ],
+              "acc50_ci": [
+                0.0,
+                0.0
+              ],
+              "rescue": 0,
+              "harm": 0
+            },
+            "Consistency": {
+              "miou": 28.940719668394088,
+              "acc50": 29.166666666666668,
+              "delta_miou": 0.0,
+              "delta_acc50": 0.0,
+              "miou_ci": [
+                0.0,
+                0.0
+              ],
+              "acc50_ci": [
+                0.0,
+                0.0
+              ],
+              "rescue": 0,
+              "harm": 0
+            },
+            "Preference": {
+              "miou": 28.940719668394088,
+              "acc50": 29.166666666666668,
+              "delta_miou": 0.0,
+              "delta_acc50": 0.0,
+              "miou_ci": [
+                0.0,
+                0.0
+              ],
+              "acc50_ci": [
+                0.0,
+                0.0
+              ],
+              "rescue": 0,
+              "harm": 0
+            },
+            "Observable": {
+              "miou": 28.83272779346409,
+              "acc50": 28.645833333333332,
+              "delta_miou": -0.1079918749299937,
+              "delta_acc50": -0.5208333333333334,
+              "miou_ci": [
+                -0.2159837498599874,
+                0.0
+              ],
+              "acc50_ci": [
+                -1.0416666666666667,
+                0.0
+              ],
+              "rescue": 0,
+              "harm": 1
+            }
+          },
+          "eligible": 108,
+          "ray_queries": 108,
+          "rays": 2036,
+          "equivalent_pairs": 810,
+          "updates": {
+            "Entropy": 108,
+            "Consistency": 108,
+            "Preference": 108,
+            "Observable": 39
+          },
+          "changes": {
+            "Entropy": 0,
+            "Consistency": 0,
+            "Preference": 0,
+            "Observable": 1
+          },
+          "changed_same_iou": {
+            "Entropy": 0,
+            "Consistency": 0,
+            "Preference": 0,
+            "Observable": 0
+          },
+          "pairs": {
+            "preference": {
+              "views": 192,
+              "supported_views": 108,
+              "supported_queries": 108,
+              "pairs": 2539,
+              "decisive_pairs": 1542,
+              "decisive_views": 72,
+              "pair_accuracy": 0.6394293125810635,
+              "query_mean_accuracy": 0.5983151325868822
+            },
+            "observable": {
+              "views": 192,
+              "supported_views": 39,
+              "supported_queries": 39,
+              "pairs": 630,
+              "decisive_pairs": 442,
+              "decisive_views": 30,
+              "pair_accuracy": 0.7624434389140271,
+              "query_mean_accuracy": 0.7465899433371503
+            }
+          }
+        },
+        "kitti": {
+          "n": 89,
+          "recordings": 19,
+          "metrics": {
+            "Frozen": {
+              "miou": 31.44098982409557,
+              "acc50": 39.325842696629216,
+              "delta_miou": 0.0,
+              "delta_acc50": 0.0,
+              "miou_ci": [
+                0.0,
+                0.0
+              ],
+              "acc50_ci": [
+                0.0,
+                0.0
+              ],
+              "rescue": 0,
+              "harm": 0
+            },
+            "Entropy": {
+              "miou": 31.44098982409557,
+              "acc50": 39.325842696629216,
+              "delta_miou": 0.0,
+              "delta_acc50": 0.0,
+              "miou_ci": [
+                0.0,
+                0.0
+              ],
+              "acc50_ci": [
+                0.0,
+                0.0
+              ],
+              "rescue": 0,
+              "harm": 0
+            },
+            "Consistency": {
+              "miou": 31.44098982409557,
+              "acc50": 39.325842696629216,
+              "delta_miou": 0.0,
+              "delta_acc50": 0.0,
+              "miou_ci": [
+                0.0,
+                0.0
+              ],
+              "acc50_ci": [
+                0.0,
+                0.0
+              ],
+              "rescue": 0,
+              "harm": 0
+            },
+            "Preference": {
+              "miou": 31.44098982409557,
+              "acc50": 39.325842696629216,
+              "delta_miou": 0.0,
+              "delta_acc50": 0.0,
+              "miou_ci": [
+                0.0,
+                0.0
+              ],
+              "acc50_ci": [
+                0.0,
+                0.0
+              ],
+              "rescue": 0,
+              "harm": 0
+            },
+            "Observable": {
+              "miou": 31.44098982409557,
+              "acc50": 39.325842696629216,
+              "delta_miou": 0.0,
+              "delta_acc50": 0.0,
+              "miou_ci": [
+                0.0,
+                0.0
+              ],
+              "acc50_ci": [
+                0.0,
+                0.0
+              ],
+              "rescue": 0,
+              "harm": 0
+            }
+          },
+          "eligible": 33,
+          "ray_queries": 33,
+          "rays": 712,
+          "equivalent_pairs": 238,
+          "updates": {
+            "Entropy": 33,
+            "Consistency": 33,
+            "Preference": 31,
+            "Observable": 10
+          },
+          "changes": {
+            "Entropy": 0,
+            "Consistency": 0,
+            "Preference": 0,
+            "Observable": 0
+          },
+          "changed_same_iou": {
+            "Entropy": 0,
+            "Consistency": 0,
+            "Preference": 0,
+            "Observable": 0
+          },
+          "pairs": {
+            "preference": {
+              "views": 89,
+              "supported_views": 31,
+              "supported_queries": 31,
+              "pairs": 699,
+              "decisive_pairs": 399,
+              "decisive_views": 19,
+              "pair_accuracy": 0.6942355889724311,
+              "query_mean_accuracy": 0.6912480641656844
+            },
+            "observable": {
+              "views": 89,
+              "supported_views": 10,
+              "supported_queries": 10,
+              "pairs": 143,
+              "decisive_pairs": 83,
+              "decisive_views": 6,
+              "pair_accuracy": 0.8554216867469879,
+              "query_mean_accuracy": 0.8528318903318904
+            }
+          }
+        },
+        "quad": {
+          "n": 192,
+          "recordings": 3,
+          "metrics": {
+            "Frozen": {
+              "miou": 29.652451500607096,
+              "acc50": 14.0625,
+              "delta_miou": 0.0,
+              "delta_acc50": 0.0,
+              "miou_ci": [
+                0.0,
+                0.0
+              ],
+              "acc50_ci": [
+                0.0,
+                0.0
+              ],
+              "rescue": 0,
+              "harm": 0
+            },
+            "Entropy": {
+              "miou": 29.652451500607096,
+              "acc50": 14.0625,
+              "delta_miou": 0.0,
+              "delta_acc50": 0.0,
+              "miou_ci": [
+                0.0,
+                0.0
+              ],
+              "acc50_ci": [
+                0.0,
+                0.0
+              ],
+              "rescue": 0,
+              "harm": 0
+            },
+            "Consistency": {
+              "miou": 29.652451500607096,
+              "acc50": 14.0625,
+              "delta_miou": 0.0,
+              "delta_acc50": 0.0,
+              "miou_ci": [
+                0.0,
+                0.0
+              ],
+              "acc50_ci": [
+                0.0,
+                0.0
+              ],
+              "rescue": 0,
+              "harm": 0
+            },
+            "Preference": {
+              "miou": 29.652451500607096,
+              "acc50": 14.0625,
+              "delta_miou": 0.0,
+              "delta_acc50": 0.0,
+              "miou_ci": [
+                0.0,
+                0.0
+              ],
+              "acc50_ci": [
+                0.0,
+                0.0
+              ],
+              "rescue": 0,
+              "harm": 0
+            },
+            "Observable": {
+              "miou": 29.652451500607096,
+              "acc50": 14.0625,
+              "delta_miou": 0.0,
+              "delta_acc50": 0.0,
+              "miou_ci": [
+                0.0,
+                0.0
+              ],
+              "acc50_ci": [
+                0.0,
+                0.0
+              ],
+              "rescue": 0,
+              "harm": 0
+            }
+          },
+          "eligible": 40,
+          "ray_queries": 39,
+          "rays": 745,
+          "equivalent_pairs": 363,
+          "updates": {
+            "Entropy": 40,
+            "Consistency": 40,
+            "Preference": 38,
+            "Observable": 12
+          },
+          "changes": {
+            "Entropy": 0,
+            "Consistency": 0,
+            "Preference": 0,
+            "Observable": 0
+          },
+          "changed_same_iou": {
+            "Entropy": 0,
+            "Consistency": 0,
+            "Preference": 0,
+            "Observable": 0
+          },
+          "pairs": {
+            "preference": {
+              "views": 192,
+              "supported_views": 38,
+              "supported_queries": 38,
+              "pairs": 838,
+              "decisive_pairs": 510,
+              "decisive_views": 27,
+              "pair_accuracy": 0.7568627450980392,
+              "query_mean_accuracy": 0.7478407704583651
+            },
+            "observable": {
+              "views": 192,
+              "supported_views": 12,
+              "supported_queries": 12,
+              "pairs": 185,
+              "decisive_pairs": 117,
+              "decisive_views": 8,
+              "pair_accuracy": 0.7606837606837606,
+              "query_mean_accuracy": 0.6923363095238095
+            }
+          }
+        },
+        "waymo": {
+          "n": 192,
+          "recordings": 93,
+          "metrics": {
+            "Frozen": {
+              "miou": 58.805223037794995,
+              "acc50": 77.60416666666666,
+              "delta_miou": 0.0,
+              "delta_acc50": 0.0,
+              "miou_ci": [
+                0.0,
+                0.0
+              ],
+              "acc50_ci": [
+                0.0,
+                0.0
+              ],
+              "rescue": 0,
+              "harm": 0
+            },
+            "Entropy": {
+              "miou": 58.805223037794995,
+              "acc50": 77.60416666666666,
+              "delta_miou": 0.0,
+              "delta_acc50": 0.0,
+              "miou_ci": [
+                0.0,
+                0.0
+              ],
+              "acc50_ci": [
+                0.0,
+                0.0
+              ],
+              "rescue": 0,
+              "harm": 0
+            },
+            "Consistency": {
+              "miou": 58.805223037794995,
+              "acc50": 77.60416666666666,
+              "delta_miou": 0.0,
+              "delta_acc50": 0.0,
+              "miou_ci": [
+                0.0,
+                0.0
+              ],
+              "acc50_ci": [
+                0.0,
+                0.0
+              ],
+              "rescue": 0,
+              "harm": 0
+            },
+            "Preference": {
+              "miou": 58.80739952038964,
+              "acc50": 77.60416666666666,
+              "delta_miou": 0.0021764825946451205,
+              "delta_acc50": 0.0,
+              "miou_ci": [
+                0.0,
+                0.006964744302864386
+              ],
+              "acc50_ci": [
+                0.0,
+                0.0
+              ],
+              "rescue": 0,
+              "harm": 0
+            },
+            "Observable": {
+              "miou": 58.83192996983725,
+              "acc50": 77.60416666666666,
+              "delta_miou": 0.026706932042256003,
+              "delta_acc50": 0.0,
+              "miou_ci": [
+                0.0,
+                0.07961090806648402
+              ],
+              "acc50_ci": [
+                0.0,
+                0.0
+              ],
+              "rescue": 0,
+              "harm": 0
+            }
+          },
+          "eligible": 134,
+          "ray_queries": 134,
+          "rays": 17742,
+          "equivalent_pairs": 533,
+          "updates": {
+            "Entropy": 134,
+            "Consistency": 134,
+            "Preference": 134,
+            "Observable": 88
+          },
+          "changes": {
+            "Entropy": 0,
+            "Consistency": 0,
+            "Preference": 1,
+            "Observable": 2
+          },
+          "changed_same_iou": {
+            "Entropy": 0,
+            "Consistency": 0,
+            "Preference": 0,
+            "Observable": 0
+          },
+          "pairs": {
+            "preference": {
+              "views": 192,
+              "supported_views": 134,
+              "supported_queries": 134,
+              "pairs": 3558,
+              "decisive_pairs": 3233,
+              "decisive_views": 129,
+              "pair_accuracy": 0.6934735539746366,
+              "query_mean_accuracy": 0.6816258517220791
+            },
+            "observable": {
+              "views": 192,
+              "supported_views": 88,
+              "supported_queries": 88,
+              "pairs": 1300,
+              "decisive_pairs": 1227,
+              "decisive_views": 84,
+              "pair_accuracy": 0.8410757946210269,
+              "query_mean_accuracy": 0.8470176076699137
+            }
+          }
+        },
+        "observable_update_subset": {
+          "n": 149,
+          "recordings": 70,
+          "metrics": {
+            "Frozen": {
+              "miou": 60.27479966675829,
+              "acc50": 80.53691275167785,
+              "delta_miou": 0.0,
+              "delta_acc50": 0.0,
+              "miou_ci": [
+                0.0,
+                0.0
+              ],
+              "acc50_ci": [
+                0.0,
+                0.0
+              ],
+              "rescue": 0,
+              "harm": 0
+            },
+            "Entropy": {
+              "miou": 60.27479966675829,
+              "acc50": 80.53691275167785,
+              "delta_miou": 0.0,
+              "delta_acc50": 0.0,
+              "miou_ci": [
+                0.0,
+                0.0
+              ],
+              "acc50_ci": [
+                0.0,
+                0.0
+              ],
+              "rescue": 0,
+              "harm": 0
+            },
+            "Consistency": {
+              "miou": 60.27479966675829,
+              "acc50": 80.53691275167785,
+              "delta_miou": 0.0,
+              "delta_acc50": 0.0,
+              "miou_ci": [
+                0.0,
+                0.0
+              ],
+              "acc50_ci": [
+                0.0,
+                0.0
+              ],
+              "rescue": 0,
+              "harm": 0
+            },
+            "Preference": {
+              "miou": 60.27760426177957,
+              "acc50": 80.53691275167785,
+              "delta_miou": 0.002804595021287672,
+              "delta_acc50": 0.0,
+              "miou_ci": [
+                0.0,
+                0.008891162939826875
+              ],
+              "acc50_ci": [
+                0.0,
+                0.0
+              ],
+              "rescue": 0,
+              "harm": 0
+            },
+            "Observable": {
+              "miou": 60.17005665310429,
+              "acc50": 79.86577181208054,
+              "delta_miou": -0.10474301365399757,
+              "delta_acc50": -0.6711409395973155,
+              "miou_ci": [
+                -0.2718608961254683,
+                0.07273377237039932
+              ],
+              "acc50_ci": [
+                -1.3605442176870748,
+                0.0
+              ],
+              "rescue": 0,
+              "harm": 1
+            }
+          },
+          "eligible": 149,
+          "ray_queries": 149,
+          "rays": 14199,
+          "equivalent_pairs": 562,
+          "updates": {
+            "Entropy": 149,
+            "Consistency": 149,
+            "Preference": 149,
+            "Observable": 149
+          },
+          "changes": {
+            "Entropy": 0,
+            "Consistency": 0,
+            "Preference": 1,
+            "Observable": 3
+          },
+          "changed_same_iou": {
+            "Entropy": 0,
+            "Consistency": 0,
+            "Preference": 0,
+            "Observable": 0
+          },
+          "pairs": {
+            "preference": {
+              "views": 149,
+              "supported_views": 149,
+              "supported_queries": 149,
+              "pairs": 4100,
+              "decisive_pairs": 3335,
+              "decisive_views": 128,
+              "pair_accuracy": 0.737031484257871,
+              "query_mean_accuracy": 0.729809843520235
+            },
+            "observable": {
+              "views": 149,
+              "supported_views": 149,
+              "supported_queries": 149,
+              "pairs": 2258,
+              "decisive_pairs": 1869,
+              "decisive_views": 128,
+              "pair_accuracy": 0.8180845371856608,
+              "query_mean_accuracy": 0.8140848372075711
+            }
+          }
+        }
+      },
+      "prediction": {
+        "n": 702,
+        "payload": "601f24e930bc777b81f91cbef1c80986b2692d69ef7247adb32640ac72ed87d3",
+        "calibration": "a2d598960dc0a8a13ea84403767c7f7f0e4be3a8657f291f3f2e2b4ded799742",
+        "bank": "ae4ee8db4a9cda8f8276d56545c8717c54766216fb03229b34d638d8087c286c",
+        "code": {
+          "PROTOCOL_ZH.md": "5e088ad86581338be883035f18808f089dd4c1921009a883f330f3bb7aefe2f6",
+          "observations.py": "2e64992f2d725c499243a5e901c9b815a0f86380b16e55d859cd8376ac9182c5",
+          "banks.py": "2f11b6dd698caa7a58eeed390fbdb891533bb310f66ec5d606854cdc9699c1cc",
+          "adapt.py": "2133c189eea575fe649728e90f9f624af8ce88e526987d0e0eb66709a56896dc",
+          "run_tta.py": "c9701e68fa2588bcca2bea654c5de0bfe9e7fd0cd93071387f9fc3946c2c1fb5"
+        },
+        "labels_read": false,
+        "exact_frozen_choices": 702,
+        "seconds": 0.48996222400455736
+      }
+    },
+    "mono": {
+      "panels": {
+        "overall": {
+          "n": 148,
+          "recordings": 35,
+          "metrics": {
+            "Frozen": {
+              "miou": 39.217949633048185,
+              "acc50": 42.567567567567565,
+              "delta_miou": 0.0,
+              "delta_acc50": 0.0,
+              "miou_ci": [
+                0.0,
+                0.0
+              ],
+              "acc50_ci": [
+                0.0,
+                0.0
+              ],
+              "rescue": 0,
+              "harm": 0
+            },
+            "Entropy": {
+              "miou": 39.217949633048185,
+              "acc50": 42.567567567567565,
+              "delta_miou": 0.0,
+              "delta_acc50": 0.0,
+              "miou_ci": [
+                0.0,
+                0.0
+              ],
+              "acc50_ci": [
+                0.0,
+                0.0
+              ],
+              "rescue": 0,
+              "harm": 0
+            },
+            "Consistency": {
+              "miou": 39.217949633048185,
+              "acc50": 42.567567567567565,
+              "delta_miou": 0.0,
+              "delta_acc50": 0.0,
+              "miou_ci": [
+                0.0,
+                0.0
+              ],
+              "acc50_ci": [
+                0.0,
+                0.0
+              ],
+              "rescue": 0,
+              "harm": 0
+            },
+            "Preference": {
+              "miou": 39.217949633048185,
+              "acc50": 42.567567567567565,
+              "delta_miou": 0.0,
+              "delta_acc50": 0.0,
+              "miou_ci": [
+                0.0,
+                0.0
+              ],
+              "acc50_ci": [
+                0.0,
+                0.0
+              ],
+              "rescue": 0,
+              "harm": 0
+            },
+            "Observable": {
+              "miou": 39.217949633048185,
+              "acc50": 42.567567567567565,
+              "delta_miou": 0.0,
+              "delta_acc50": 0.0,
+              "miou_ci": [
+                0.0,
+                0.0
+              ],
+              "acc50_ci": [
+                0.0,
+                0.0
+              ],
+              "rescue": 0,
+              "harm": 0
+            }
+          },
+          "eligible": 52,
+          "ray_queries": 52,
+          "rays": 2368,
+          "equivalent_pairs": 326,
+          "updates": {
+            "Entropy": 52,
+            "Consistency": 52,
+            "Preference": 47,
+            "Observable": 17
+          },
+          "changes": {
+            "Entropy": 0,
+            "Consistency": 0,
+            "Preference": 0,
+            "Observable": 0
+          },
+          "changed_same_iou": {
+            "Entropy": 0,
+            "Consistency": 0,
+            "Preference": 0,
+            "Observable": 0
+          },
+          "pairs": {
+            "preference": {
+              "views": 148,
+              "supported_views": 47,
+              "supported_queries": 47,
+              "pairs": 1055,
+              "decisive_pairs": 812,
+              "decisive_views": 39,
+              "pair_accuracy": 0.7105911330049262,
+              "query_mean_accuracy": 0.698932246150873
+            },
+            "observable": {
+              "views": 148,
+              "supported_views": 17,
+              "supported_queries": 17,
+              "pairs": 213,
+              "decisive_pairs": 178,
+              "decisive_views": 15,
+              "pair_accuracy": 0.8876404494382022,
+              "query_mean_accuracy": 0.8947498459572764
+            }
+          }
+        },
+        "mono": {
+          "n": 148,
+          "recordings": 35,
+          "metrics": {
+            "Frozen": {
+              "miou": 39.217949633048185,
+              "acc50": 42.567567567567565,
+              "delta_miou": 0.0,
+              "delta_acc50": 0.0,
+              "miou_ci": [
+                0.0,
+                0.0
+              ],
+              "acc50_ci": [
+                0.0,
+                0.0
+              ],
+              "rescue": 0,
+              "harm": 0
+            },
+            "Entropy": {
+              "miou": 39.217949633048185,
+              "acc50": 42.567567567567565,
+              "delta_miou": 0.0,
+              "delta_acc50": 0.0,
+              "miou_ci": [
+                0.0,
+                0.0
+              ],
+              "acc50_ci": [
+                0.0,
+                0.0
+              ],
+              "rescue": 0,
+              "harm": 0
+            },
+            "Consistency": {
+              "miou": 39.217949633048185,
+              "acc50": 42.567567567567565,
+              "delta_miou": 0.0,
+              "delta_acc50": 0.0,
+              "miou_ci": [
+                0.0,
+                0.0
+              ],
+              "acc50_ci": [
+                0.0,
+                0.0
+              ],
+              "rescue": 0,
+              "harm": 0
+            },
+            "Preference": {
+              "miou": 39.217949633048185,
+              "acc50": 42.567567567567565,
+              "delta_miou": 0.0,
+              "delta_acc50": 0.0,
+              "miou_ci": [
+                0.0,
+                0.0
+              ],
+              "acc50_ci": [
+                0.0,
+                0.0
+              ],
+              "rescue": 0,
+              "harm": 0
+            },
+            "Observable": {
+              "miou": 39.217949633048185,
+              "acc50": 42.567567567567565,
+              "delta_miou": 0.0,
+              "delta_acc50": 0.0,
+              "miou_ci": [
+                0.0,
+                0.0
+              ],
+              "acc50_ci": [
+                0.0,
+                0.0
+              ],
+              "rescue": 0,
+              "harm": 0
+            }
+          },
+          "eligible": 52,
+          "ray_queries": 52,
+          "rays": 2368,
+          "equivalent_pairs": 326,
+          "updates": {
+            "Entropy": 52,
+            "Consistency": 52,
+            "Preference": 47,
+            "Observable": 17
+          },
+          "changes": {
+            "Entropy": 0,
+            "Consistency": 0,
+            "Preference": 0,
+            "Observable": 0
+          },
+          "changed_same_iou": {
+            "Entropy": 0,
+            "Consistency": 0,
+            "Preference": 0,
+            "Observable": 0
+          },
+          "pairs": {
+            "preference": {
+              "views": 148,
+              "supported_views": 47,
+              "supported_queries": 47,
+              "pairs": 1055,
+              "decisive_pairs": 812,
+              "decisive_views": 39,
+              "pair_accuracy": 0.7105911330049262,
+              "query_mean_accuracy": 0.698932246150873
+            },
+            "observable": {
+              "views": 148,
+              "supported_views": 17,
+              "supported_queries": 17,
+              "pairs": 213,
+              "decisive_pairs": 178,
+              "decisive_views": 15,
+              "pair_accuracy": 0.8876404494382022,
+              "query_mean_accuracy": 0.8947498459572764
+            }
+          }
+        },
+        "observable_update_subset": {
+          "n": 17,
+          "recordings": 11,
+          "metrics": {
+            "Frozen": {
+              "miou": 60.96355915233406,
+              "acc50": 76.47058823529412,
+              "delta_miou": 0.0,
+              "delta_acc50": 0.0,
+              "miou_ci": [
+                0.0,
+                0.0
+              ],
+              "acc50_ci": [
+                0.0,
+                0.0
+              ],
+              "rescue": 0,
+              "harm": 0
+            },
+            "Entropy": {
+              "miou": 60.96355915233406,
+              "acc50": 76.47058823529412,
+              "delta_miou": 0.0,
+              "delta_acc50": 0.0,
+              "miou_ci": [
+                0.0,
+                0.0
+              ],
+              "acc50_ci": [
+                0.0,
+                0.0
+              ],
+              "rescue": 0,
+              "harm": 0
+            },
+            "Consistency": {
+              "miou": 60.96355915233406,
+              "acc50": 76.47058823529412,
+              "delta_miou": 0.0,
+              "delta_acc50": 0.0,
+              "miou_ci": [
+                0.0,
+                0.0
+              ],
+              "acc50_ci": [
+                0.0,
+                0.0
+              ],
+              "rescue": 0,
+              "harm": 0
+            },
+            "Preference": {
+              "miou": 60.96355915233406,
+              "acc50": 76.47058823529412,
+              "delta_miou": 0.0,
+              "delta_acc50": 0.0,
+              "miou_ci": [
+                0.0,
+                0.0
+              ],
+              "acc50_ci": [
+                0.0,
+                0.0
+              ],
+              "rescue": 0,
+              "harm": 0
+            },
+            "Observable": {
+              "miou": 60.96355915233406,
+              "acc50": 76.47058823529412,
+              "delta_miou": 0.0,
+              "delta_acc50": 0.0,
+              "miou_ci": [
+                0.0,
+                0.0
+              ],
+              "acc50_ci": [
+                0.0,
+                0.0
+              ],
+              "rescue": 0,
+              "harm": 0
+            }
+          },
+          "eligible": 17,
+          "ray_queries": 17,
+          "rays": 1210,
+          "equivalent_pairs": 42,
+          "updates": {
+            "Entropy": 17,
+            "Consistency": 17,
+            "Preference": 17,
+            "Observable": 17
+          },
+          "changes": {
+            "Entropy": 0,
+            "Consistency": 0,
+            "Preference": 0,
+            "Observable": 0
+          },
+          "changed_same_iou": {
+            "Entropy": 0,
+            "Consistency": 0,
+            "Preference": 0,
+            "Observable": 0
+          },
+          "pairs": {
+            "preference": {
+              "views": 17,
+              "supported_views": 17,
+              "supported_queries": 17,
+              "pairs": 449,
+              "decisive_pairs": 354,
+              "decisive_views": 15,
+              "pair_accuracy": 0.8022598870056498,
+              "query_mean_accuracy": 0.7894732760529861
+            },
+            "observable": {
+              "views": 17,
+              "supported_views": 17,
+              "supported_queries": 17,
+              "pairs": 213,
+              "decisive_pairs": 178,
+              "decisive_views": 15,
+              "pair_accuracy": 0.8876404494382022,
+              "query_mean_accuracy": 0.8947498459572764
+            }
+          }
+        }
+      },
+      "prediction": {
+        "n": 148,
+        "payload": "2da577f0f50dcae40d65dde1839789401f51e2c704c02bb715a658d6e67721dc",
+        "calibration": "a2d598960dc0a8a13ea84403767c7f7f0e4be3a8657f291f3f2e2b4ded799742",
+        "bank": "e483a9561efb0b0bb0c60c0cd0179f65a3ecadde1d4280b93936a7b4e1b9fe2d",
+        "code": {
+          "PROTOCOL_ZH.md": "5e088ad86581338be883035f18808f089dd4c1921009a883f330f3bb7aefe2f6",
+          "observations.py": "2e64992f2d725c499243a5e901c9b815a0f86380b16e55d859cd8376ac9182c5",
+          "banks.py": "2f11b6dd698caa7a58eeed390fbdb891533bb310f66ec5d606854cdc9699c1cc",
+          "adapt.py": "2133c189eea575fe649728e90f9f624af8ce88e526987d0e0eb66709a56896dc",
+          "run_tta.py": "c9701e68fa2588bcca2bea654c5de0bfe9e7fd0cd93071387f9fc3946c2c1fb5"
+        },
+        "labels_read": false,
+        "exact_frozen_choices": 148,
+        "seconds": 0.05365088500548154
+      }
+    }
+  },
+  "labels_after_both_seals": true,
+  "extent_transfer_gate": false
+}
