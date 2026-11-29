@@ -1,85 +1,61 @@
 {
-  "method": "extent_attention1",
-  "display_name": "ExtentAttention1",
+  "method": "direct_physical_box_search",
+  "display_name": "Direct Physical Box Search",
   "status": "paper_main_method",
   "selected_by": "user",
   "selected_at_local": "2026-11-29",
-  "scope": "Qwen single-frame 3D visual grounding with a Waymo-trained verifier",
+  "scope": "Training-free single-frame 3D visual grounding with frozen Qwen and calibrated LiDAR",
+  "standalone": true,
+  "trainable_parameters": 0,
   "model": {
     "checkpoint": "Qwen/Qwen3-VL-4B-Instruct",
     "revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
     "protocol": "studies/3eed_qwen_full_ordinary_validation_20261121/PROTOCOL.json"
   },
   "prediction_entry": {
-    "file": "studies/3eed_s5_simplification_20261128/extent_attention_entry.py",
-    "sha256": "7662e579a4f501e148f50bc620aae3a5ede79b80d53136c99464696fd3f6f94d",
+    "file": "studies/3eed_direct_physical_search_20261129/paper_entry.py",
+    "sha256": "4b040df6dc43d405ec249433f737a3b2499b9e3613f329281abb0c4d6205b470",
     "function": "predict",
-    "kwargs": {
-      "cap": 13,
-      "threshold": 0.018233656883239746
-    },
-    "batch_function": "predict_batch",
-    "batch_size": 64
+    "kwargs": {}
   },
   "method_lock": {
-    "file": "studies/3eed_s5_simplification_20261128/EXTENT_ATTENTION1_METHOD_LOCK.json",
-    "sha256": "6310f8a9ce06e2012cdf60b76f438b9340dc9bf147e0442aeb3d23ea338447f9"
+    "file": "studies/3eed_direct_physical_search_20261129/METHOD_LOCK.json",
+    "sha256": "0fe67d5f3aa7a8a83164c211743d609a3afafd734d89375fe875467d35f26db0"
   },
-  "anchor": {
-    "file": "QWEN_CURRENT_METHOD.json",
-    "sha256": "3034cb6c0bde673a6972d3d60b0a5ca0863afd50f6a669c7f977feac4fbaf57e"
+  "protocol": {
+    "file": "studies/3eed_direct_physical_search_20261129/PROTOCOL.json",
+    "sha256": "bfda89572f305421b011a3a06ef32e94c75e0f30283eb95b795df31c297f5add"
   },
   "previous_paper_registration": {
-    "file": "studies/3eed_minimal_verifier_20261128/S5_PASS_REGISTRATION.json",
-    "sha256": "15741eed8e1d3d3f230257067baf837631d529a9e66a36a5ae252119b1bd5e4f"
+    "file": "studies/3eed_s5_simplification_20261128/EXTENT_ATTENTION1_REGISTRATION.json",
+    "sha256": "4bc657d282512ff27f04aa60d95b79cdbcc7980f32e658043a0878d87e78cc92"
   },
-  "manuscript": "studies/3eed_s5_simplification_20261128/METHOD_ZH.md",
+  "prior_formal_experiment": {
+    "method": "shared_extent",
+    "role": "archived performance control",
+    "report": "studies/3eed_shared_extent_table2_20261129/REPORT_ZH.md"
+  },
+  "manuscript": "studies/3eed_direct_physical_search_20261129/PAPER_METHOD_RESULTS.md",
+  "paper_table": "studies/3eed_direct_physical_search_20261129/MAIN_TABLE_ZH.md",
   "evaluation": {
-    "scope": "Previously exposed paired development panel: 576 3EED, 89 KITTI Tracking",
-    "descriptions": 665,
-    "recordings": 117,
+    "queries": 9694,
+    "metric": "released 3EED single-object evaluator, query-pooled",
+    "history": "Previously exposed released Val; four listed Vehicle Val recordings are absent from the public archive.",
     "metrics_percent": {
-      "miou": 37.56424702990168,
-      "acc50": 39.3984962406015
+      "acc25": 61.058386630905716,
+      "acc50": 20.46626779451207,
+      "miou": 30.71722106556895
     },
-    "paired_vs_s5_pass": {
-      "delta_miou": -0.5391210634056501,
-      "delta_acc50": -0.7518796992481203,
-      "miou_ci": [
-        -1.028634102306387,
-        -0.02000150424250988
-      ],
-      "acc50_ci": [
-        -1.9345958856717054,
-        0.4651524467431008
-      ]
+    "oracle_miou_percent": 47.48388658296839,
+    "vs_shared_extent_union_pp": {
+      "acc25": -4.074685372395294,
+      "acc50": -13.265937693418607,
+      "miou": -5.318551707540095
     },
-    "report": "studies/3eed_s5_simplification_20261128/REPORT_ZH.md"
-  },
-  "external_evaluation": {
-    "scope": "Previously exposed Mono3DRefer validation subset: 35 recordings",
-    "descriptions": 148,
-    "recordings": 35,
-    "metrics_percent": {
-      "miou": 39.656550298347945,
-      "acc50": 43.91891891891892
-    },
-    "paired_vs_s5_pass": {
-      "delta_miou": 0.43860066529975955,
-      "delta_acc50": 1.3513513513513513,
-      "miou_ci": [
-        -0.18381804042763422,
-        1.1740339045802164
-      ],
-      "acc50_ci": [
-        -1.1051258440761205,
-        5.218535469107545
-      ]
-    },
-    "report": "studies/3eed_s5_simplification_20261128/REPORT_ZH.md"
+    "report": "studies/3eed_direct_physical_search_20261129/REPORT_ZH.md"
   },
   "evidence": {
-    "file": "studies/3eed_s5_simplification_20261128/extent_followup.json",
-    "sha256": "61483f6af5bee5318c33219680c34e9b5399238a1c36d8bf76b2ebfedf51164d"
+    "file": "studies/3eed_direct_physical_search_20261129/release-seal.json",
+    "sha256": "156ed2c370b785abf127949e9428a9913554ab4683f2ee73a048289fb593978e"
   }
 }

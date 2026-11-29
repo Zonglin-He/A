@@ -1,0 +1,85 @@
+{
+  "method": "extent_attention1",
+  "display_name": "ExtentAttention1",
+  "status": "paper_main_method",
+  "selected_by": "user",
+  "selected_at_local": "2026-11-29",
+  "scope": "Qwen single-frame 3D visual grounding with a Waymo-trained verifier",
+  "model": {
+    "checkpoint": "Qwen/Qwen3-VL-4B-Instruct",
+    "revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+    "protocol": "studies/3eed_qwen_full_ordinary_validation_20261121/PROTOCOL.json"
+  },
+  "prediction_entry": {
+    "file": "studies/3eed_s5_simplification_20261128/extent_attention_entry.py",
+    "sha256": "7662e579a4f501e148f50bc620aae3a5ede79b80d53136c99464696fd3f6f94d",
+    "function": "predict",
+    "kwargs": {
+      "cap": 13,
+      "threshold": 0.018233656883239746
+    },
+    "batch_function": "predict_batch",
+    "batch_size": 64
+  },
+  "method_lock": {
+    "file": "studies/3eed_s5_simplification_20261128/EXTENT_ATTENTION1_METHOD_LOCK.json",
+    "sha256": "6310f8a9ce06e2012cdf60b76f438b9340dc9bf147e0442aeb3d23ea338447f9"
+  },
+  "anchor": {
+    "file": "QWEN_CURRENT_METHOD.json",
+    "sha256": "3034cb6c0bde673a6972d3d60b0a5ca0863afd50f6a669c7f977feac4fbaf57e"
+  },
+  "previous_paper_registration": {
+    "file": "studies/3eed_minimal_verifier_20261128/S5_PASS_REGISTRATION.json",
+    "sha256": "15741eed8e1d3d3f230257067baf837631d529a9e66a36a5ae252119b1bd5e4f"
+  },
+  "manuscript": "studies/3eed_s5_simplification_20261128/METHOD_ZH.md",
+  "evaluation": {
+    "scope": "Previously exposed paired development panel: 576 3EED, 89 KITTI Tracking",
+    "descriptions": 665,
+    "recordings": 117,
+    "metrics_percent": {
+      "miou": 37.56424702990168,
+      "acc50": 39.3984962406015
+    },
+    "paired_vs_s5_pass": {
+      "delta_miou": -0.5391210634056501,
+      "delta_acc50": -0.7518796992481203,
+      "miou_ci": [
+        -1.028634102306387,
+        -0.02000150424250988
+      ],
+      "acc50_ci": [
+        -1.9345958856717054,
+        0.4651524467431008
+      ]
+    },
+    "report": "studies/3eed_s5_simplification_20261128/REPORT_ZH.md"
+  },
+  "external_evaluation": {
+    "scope": "Previously exposed Mono3DRefer validation subset: 35 recordings",
+    "descriptions": 148,
+    "recordings": 35,
+    "metrics_percent": {
+      "miou": 39.656550298347945,
+      "acc50": 43.91891891891892
+    },
+    "paired_vs_s5_pass": {
+      "delta_miou": 0.43860066529975955,
+      "delta_acc50": 1.3513513513513513,
+      "miou_ci": [
+        -0.18381804042763422,
+        1.1740339045802164
+      ],
+      "acc50_ci": [
+        -1.1051258440761205,
+        5.218535469107545
+      ]
+    },
+    "report": "studies/3eed_s5_simplification_20261128/REPORT_ZH.md"
+  },
+  "evidence": {
+    "file": "studies/3eed_s5_simplification_20261128/extent_followup.json",
+    "sha256": "61483f6af5bee5318c33219680c34e9b5399238a1c36d8bf76b2ebfedf51164d"
+  }
+}

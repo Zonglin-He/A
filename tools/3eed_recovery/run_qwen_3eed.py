@@ -30,8 +30,10 @@ REGISTRATION = ROOT / "QWEN_CURRENT_METHOD.json"
 PAPER_REGISTRATION = ROOT / "QWEN_PAPER_METHOD.json"
 S5_REGISTRATION = STUDIES / "3eed_minimal_verifier_20261128/S5_PASS_REGISTRATION.json"
 LIGHT_REGISTRATION = STUDIES / "3eed_s5_simplification_20261128/EXTENT_ANCHOR8_REGISTRATION.json"
+EXTENT_ATTENTION_REGISTRATION = STUDIES / "3eed_s5_simplification_20261128/EXTENT_ATTENTION1_REGISTRATION.json"
 PREDICTION_REGISTRATIONS = {
-    "paper": PAPER_REGISTRATION, "extent-anchor8": LIGHT_REGISTRATION,
+    "paper": PAPER_REGISTRATION, "extent-attention1": EXTENT_ATTENTION_REGISTRATION,
+    "extent-anchor8": LIGHT_REGISTRATION,
     "s5-pass": S5_REGISTRATION, "minimal-d": REGISTRATION,
 }
 INPUT_FIELDS = {"uid", "target", "text", "rgb", "points", "calibration", "suffix", "seed"}
@@ -167,28 +169,34 @@ def predict(args):
     registration = PREDICTION_REGISTRATIONS[getattr(args, "method", "paper")]
     registration_bytes = registration.read_bytes()
     method = json.loads(registration_bytes)
-    baseline = read(REGISTRATION)
-    _, previous = height_2d_registration(baseline)
-    frozen = read(ROOT / baseline["controls"]["frozen"]["method_lock"])["entry"]
-    checked_file(frozen)
-    check_geometry()
-
     from run_original_schedule import load_model, predict as qwen_predict
-    from live import predict as roof_predict, frozen_predict
 
-    old_2d = registered_predictor(previous)
-    minimal_d = registered_predictor(baseline)
     weights = getattr(args, "verifier_weights", None)
-    current = None if registration == REGISTRATION else registered_predictor(method, verifier_weights=weights)
-    if current is None and weights is not None:
-        raise ValueError("--verifier-weights requires a method with a registered Verifier")
-    arms = (*HISTORIC_ARMS, previous["method"], baseline["method"])
+    standalone = method.get("standalone", False)
     checkpoint_receipt = {}
-    if current is not None:
-        arms = (*arms, method["method"])
-        checkpoint_receipt["verifier_checkpoint_sha256"] = read(checked_file(method["method_lock"]))["checkpoint"]["sha256"]
-        if hasattr(current, "batch_predict"):
-            checkpoint_receipt["verifier_batch_size"] = current.batch_size
+    if standalone:
+        current = registered_predictor(method, verifier_weights=weights)
+        arms = (method["method"],)
+    else:
+        baseline = read(REGISTRATION)
+        _, previous = height_2d_registration(baseline)
+        frozen = read(ROOT / baseline["controls"]["frozen"]["method_lock"])["entry"]
+        checked_file(frozen)
+        check_geometry()
+        from live import predict as roof_predict, frozen_predict
+
+        old_2d = registered_predictor(previous)
+        minimal_d = registered_predictor(baseline)
+        current = None if registration == REGISTRATION else registered_predictor(method, verifier_weights=weights)
+        if current is None and weights is not None:
+            raise ValueError("--verifier-weights requires a method with a registered Verifier")
+        arms = (*HISTORIC_ARMS, previous["method"], baseline["method"])
+        if current is not None:
+            arms = (*arms, method["method"])
+            checkpoint = read(checked_file(method["method_lock"]))["checkpoint"]
+            checkpoint_receipt["verifier_checkpoint_sha256"] = checkpoint["sha256"]
+            if hasattr(current, "batch_predict"):
+                checkpoint_receipt["verifier_batch_size"] = current.batch_size
 
     started = perf_counter()
     files = {Path(frame[field]) for frame in frames for field in ("rgb", "points", "calibration")}
@@ -219,6 +227,10 @@ def predict(args):
             answers = qwen_predict(processor, model, limit, jobs)
             for index, frame in enumerate(group):
                 replies = dict(zip(("3d", "2d"), answers[2*index:2*index + 2], strict=True))
+                if standalone:
+                    rows.append(dict(uid=frame["uid"], target=frame["target"], replies=replies,
+                                     predictions={method["method"]: current(frame, replies)}))
+                    continue
                 anchor = minimal_d(frame, replies)
                 predictions = (
                     frozen_predict(frame, replies),
@@ -228,8 +240,9 @@ def predict(args):
                     anchor,
                 )
                 pending.append((frame, replies, anchor, predictions))
-            if len(pending) == getattr(current, "batch_size", 2) or start + 2 == len(frames):
-                finish_batch()
+            if standalone or len(pending) == getattr(current, "batch_size", 2) or start + 2 == len(frames):
+                if pending:
+                    finish_batch()
                 if start == 0 or len(rows) % 128 == 0 or len(rows) == len(frames):
                     print(f"Predicted {len(rows)}/{len(frames)} descriptions", flush=True)
 
@@ -274,14 +287,14 @@ def score(args):
         if extent["method"] != control["method"]:
             raise ValueError("The archived extent-plus-2D method differs from its registration")
         registered_arms[digest(extent_path)] = ((*old_arms, extent["method"]), extent["method"])
-    for path in (PAPER_REGISTRATION, LIGHT_REGISTRATION, S5_REGISTRATION):
+    for path in (PAPER_REGISTRATION, EXTENT_ATTENTION_REGISTRATION, LIGHT_REGISTRATION, S5_REGISTRATION):
         registered = read(path)
         sha = digest(path)
         name = registered["method"]
-        registered_arms[sha] = ((*current_arms, name), name)
+        registered_arms[sha] = ((name,) if registered.get("standalone", False) else (*current_arms, name), name)
         if seal["method_sha256"] == sha:
-            checkpoint = read(checked_file(registered["method_lock"]))["checkpoint"]
-            if seal.get("verifier_checkpoint_sha256") != checkpoint["sha256"]:
+            checkpoint = read(checked_file(registered["method_lock"])).get("checkpoint")
+            if seal.get("verifier_checkpoint_sha256") != (checkpoint["sha256"] if checkpoint else None):
                 raise ValueError("Verifier checkpoint in the prediction seal differs from the method lock")
             entry = registered["prediction_entry"]
             if "batch_size" in entry and seal.get("verifier_batch_size") != entry["batch_size"]:
@@ -328,8 +341,9 @@ def score(args):
             values, error = score_boxes(np.array(list(valid.values())), truth)
             ious.update(zip(valid, map(float, values), strict=True))
             max_error = max(max_error, error)
+        height = row["predictions"].get(HISTORIC_ARMS[1], {})
         rows.append(dict(uid=uid, target=frame["target"], iou=ious,
-                         height_corrected=row["predictions"][HISTORIC_ARMS[1]]["extent_corrected"]))
+                         height_corrected=height.get("extent_corrected", False)))
 
     per_platform = {}
     for platform in PLATFORMS:

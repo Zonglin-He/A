@@ -1,0 +1,49 @@
+{
+  "method": "direct_physical_box_search",
+  "registration": "6b16e253c5b3962b3942b2182e466e0bbab58a6be2ce06f19e1718cff6db26de",
+  "sealed_study": "156ed2c370b785abf127949e9428a9913554ab4683f2ee73a048289fb593978e",
+  "validation_replay": {
+    "coverage": {
+      "waymo": 3782,
+      "drone": 2984,
+      "quad": 2928
+    },
+    "n": 9694,
+    "prediction_entry": {
+      "file": "studies/3eed_direct_physical_search_20261129/paper_entry.py",
+      "sha256": "4b040df6dc43d405ec249433f737a3b2499b9e3613f329281abb0c4d6205b470",
+      "function": "predict",
+      "kwargs": {}
+    },
+    "model_calls": 0,
+    "exact_boxes": true,
+    "exact_selected_scores": true,
+    "exact_candidate_counts": true
+  },
+  "cli_smoke": {
+    "queries": 12,
+    "new_qwen_replies": 24,
+    "arms": [
+      "direct_physical_box_search"
+    ],
+    "verifier_weights_loaded": false,
+    "labels_read_in_prediction": false,
+    "scope": "Smoke test with oriented IoU; not main-table evidence",
+    "prediction_seal_sha256": "be221728aaea7345ce51149e7d53298d188fb9e225a5b145ab190f90a4818ae1",
+    "metrics_sha256": "9cb374a9b958b3196a90ae79b305e3a006e111e1ab0873fe09f055896d930908",
+    "macro_3d_oriented": {
+      "acc25": 91.66666666666667,
+      "acc50": 66.66666666666667,
+      "miou": 54.2737372480984
+    }
+  },
+  "legacy_rescore": {
+    "method": "extent_attention1",
+    "queries": 12,
+    "metrics_byte_identical": true,
+    "registration": {
+      "file": "studies/3eed_s5_simplification_20261128/EXTENT_ATTENTION1_REGISTRATION.json",
+      "sha256": "4bc657d282512ff27f04aa60d95b79cdbcc7980f32e658043a0878d87e78cc92"
+    }
+  }
+}

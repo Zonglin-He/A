@@ -1,10 +1,12 @@
 # Qwen 单帧三维指代
 
-论文主方法为 **S5-pass**。冻结 Qwen3-VL 两次读出，以 Minimal-D 为锚生成最多 13 个物理候选，再由只用 Waymo 训练的 Verifier 计算相对几何效用。推理使用一个分数和一个替换阈值。 [论文主方法登记](../QWEN_PAPER_METHOD.json) · [数学方法](../studies/3eed_minimal_verifier_20261128/METHOD_ZH.md) · [配对结果](../studies/3eed_minimal_verifier_20261128/REPORT_ZH.md)
+论文主方法为 **Direct Physical Box Search**。冻结 Qwen3-VL 提供二维指代和三维先验。以拟合地面固定候选框底面，直接搜索水平中心，最大化二维投影 IoU 与 LiDAR 射线一致性的乘积。整个方法无需训练，新增可训练参数为 0。
+
+[论文主方法登记](../QWEN_PAPER_METHOD.json) · [论文方法](../studies/3eed_direct_physical_search_20261129/PAPER_METHOD_RESULTS.md) · [官方 3EED 主表](../studies/3eed_direct_physical_search_20261129/MAIN_TABLE_ZH.md)
 
 ## 推理入口
 
-[3EED 恢复入口](../tools/3eed_recovery/README.md) 的 `predict` 默认运行 `s5_pass`。已有冻结 Qwen 回复时，可从仓库根目录运行下列入口。
+[3EED 运行器](../tools/3eed_recovery/README.md) 的 `predict` 默认运行 `direct_physical_box_search`。已有冻结 Qwen 回复时，可从仓库根目录运行：
 
 ```python
 from pathlib import Path
@@ -18,19 +20,13 @@ predict = registered_predictor(read(PAPER_REGISTRATION))
 prediction = predict(frame, replies)
 ```
 
-`prediction["box"]` 是 LiDAR 坐标系下的 `[x, y, z, length, width, height, yaw]`。`verifier_replaced` 记录是否替换 Minimal-D，`verifier_utility` 记录最高的有效替代候选分数。历史脚本绑定原 [Minimal-D 登记](../QWEN_CURRENT_METHOD.json)，CLI 可用 `--method minimal-d` 回放。
+`prediction["box"]` 返回原始 LiDAR 坐标中的 `[x, y, z, length, width, height, yaw]`。输出附有候选数、二维 IoU、射线分数和当前读出状态。已归档入口可用 `--method extent-attention1`、`--method extent-anchor8`、`--method s5-pass` 或 `--method minimal-d` 回放。
 
-## 当前论文主表
+## 论文结果
 
-每格为 mIoU / Acc@50。两套均为历史复测。665 条开发查询含 576 条 3EED 和 89 条 KITTI Tracking，Mono 148 条覆盖 35 段录制。
+在 9,694 条已曝光的公开 3EED Val 查询上，官方合并 Acc@25 / Acc@50 / mIoU 为 **61.06% / 20.47% / 30.72%**。候选 Oracle mIoU 为 47.48%。Shared Extent 的同批 Union 历史结果为 65.13% / 33.73% / 36.04%。
 
-| 方法 | 开发 665 条 | Mono3DRefer 148 条 |
-| --- | ---: | ---: |
-| Minimal-D | 34.31% / 35.19% | 34.44% / 37.16% |
-| Verifier v2 | 37.84% / 39.55% | 39.31% / 42.57% |
-| **S5-pass** | **38.10% / 40.15%** | **39.22% / 42.57%** |
-
-S5-pass 相对 v2 的开发 mIoU 和 Acc@50 分别提高 0.26 和 0.60 pp，配对区间均包含零。 [聚合结果](../studies/3eed_minimal_verifier_20261128/results.json)
+[直接搜索报告](../studies/3eed_direct_physical_search_20261129/REPORT_ZH.md) · [Shared Extent 四源历史对照](../studies/3eed_shared_extent_table2_20261129/REPORT_ZH.md)
 
 ## 普通 Validation
 
