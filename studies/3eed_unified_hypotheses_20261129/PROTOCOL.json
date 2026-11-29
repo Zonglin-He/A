@@ -1,0 +1,10 @@
+{
+  "base_experiment": "cbd703386f4be3e43eb743a606e145a5ec412871",
+  "geometry": "Reuse LiDAR/RGB and sealed paired Qwen replies. One common physical hypothesis pass. Keep the registered ray witnesses and endpoint policy. Use the exact frozen candidate order for the equivalent path.",
+  "hierarchy": "Same directed weighted foreground 8-NN edges as the frozen binder. Minimum spanning forest, simultaneous merges for tied weights. Score every distinct birth component with >=8 sampled points, >=5 central returns and >=1 fit window return. Return association uses the component birth weight and nearest original sample. Select top three by h^2/e, ties in deterministic creation order. No fixed graph cut and no additional diversity threshold.",
+  "direct": "Use the same feature extractor and one-layer ExtentAttention1 ranker. Remove reference pose ranking and risk penalty. Train on the full candidate set with softmax IoU KL at tau=.05, and output valid argmax. Preserve the H/A physical fallback hypothesis.",
+  "arms": ["official", "unified", "tree_frozen", "tree_protected", "four_direct", "tree_direct"],
+  "training": "Vehicle-only official Train with the exact formal recording split, same five views, seed and 1536-step budget. Protected tree recalibrates from source only using the original gate. Direct arms select the highest source calibration mIoU over the same 12 checkpoints, without a deployment threshold.",
+  "test": "All 9694 released official Val queries on Vehicle, Drone, Quadruped. Official Table 2 AABB/rotated GT and supplemental oriented IoU. Evaluation is a paired development ablation on the already exposed Val.",
+  "publish": "All target predictions sealed together before this run's evaluation. No target-driven tuning or changes to the formally registered method."
+}
