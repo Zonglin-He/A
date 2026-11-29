@@ -1,0 +1,14 @@
+{
+  "baseline": "Frozen Shared Extent, 2e29b78857866d56bb90ca4f680838101c8bc7cd",
+  "design": {
+    "ground_free": {"ground": false, "binding": "hierarchical"},
+    "depth_binding": {"ground": true, "binding": "prior-depth"},
+    "joint_simple": {"ground": false, "binding": "prior-depth"}
+  },
+  "depth_binding": "Compute optical-axis span as abs(Qwen's 3D rotation matrix row 3) dot Qwen's original dimensions. Use existing in-window fit z-buffer cells. Find the closed window of maximum remaining count by stable depth sort and two pointers, with earliest depth breaking ties. Remove assigned fit cells and repeat up to 3 times. Keep the existing five-central-return route admission and eight-point support floor. Associate Selection rays by the primary interval in depth without fitting to them.",
+  "ground_ablation": "Remove fitted-plane filtering and use the observed lower z bound through the original anchored construction. With ground enabled, estimate it on the same samples and filter depth support at the existing 0.20 m foreground threshold.",
+  "unchanged": "Both frozen Qwen replies, C_ray/H/A admission and fallbacks, yaw candidates, shared projection intervals, feature layouts, ExtentRanker and direct argmax",
+  "training": "For each arm fit Vehicle-only, Drone-only, Quadruped-only and balanced Union on the same released official Train/calibration and the same 5 views, CE at tau=.05, seed, architecture and 1536-step budget as Shared Extent.",
+  "test": "All 9694 public single-object 3EED Val queries, previously exposed. No extra model calls. Use official evaluation and true oriented supplement. Report the maximum IoU over the valid candidate pool on the same denominator. Oracle and all scores are computed only after all 12 checkpoints and every test prediction are sealed.",
+  "timing": "Alternate arm execution on the same fixed 40 queries per platform. Report resident serial geometry time, including local scan read and projection. Omit Qwen and verifier."
+}
