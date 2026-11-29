@@ -1,0 +1,7 @@
+{
+  "design": "Tune one multiplier alpha in L_z'=alpha*L_z for Lean Shared Extent, testing 0.8, 1.0 and 1.2. Keep every other candidate, feature, training and scoring rule.",
+  "calibration": "Clean, recording-disjoint calibration members of each official Train split. Vehicle-only, Drone-only and Quadruped-only each choose only on their source platform. Union uses the equal-weight platform macro.",
+  "rule": "Maximize official per-query Oracle Acc@50 on the relevant calibration set. Tie-break by Oracle mIoU, then smaller Qwen fallback rate, then proximity to 1.0, then ascending alpha. Seal all decisions before reading Val labels or results.",
+  "training": "Rebuild selected nondefault candidate banks and fit matched Verifiers with the original 5 source views, seed, 18-slot layout, source recording splits, 1536 updates and batch size 96. Reuse exactly the published checkpoint for any alpha=1.0 setting.",
+  "validation": "Released official single-object 3EED Val, same 9694 queries. Report official Acc@25, Acc@50 and mIoU, candidate Oracle, oriented supplement, and all four source settings on all three targets. Report selected widths and results even if worse than the frozen alpha=1.0 baseline. No new Qwen calls, no model or architecture changes, no tuning on Val."
+}
