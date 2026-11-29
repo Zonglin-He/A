@@ -1,0 +1,31 @@
+{
+  "study": "3EED Table 2 single-object: Frozen Qwen and ExtentAttention1",
+  "upstream_commit": "843a901f5367a6be5cc484b97c6ecad462961dfa",
+  "official_source": "https://project-3eed.github.io/static/images/paper.pdf",
+  "dataset_revision": "129fe3cc45722423c917943a4480ba454eb352bd",
+  "extent_registration_sha256": "4bc657d282512ff27f04aa60d95b79cdbcc7980f32e658043a0878d87e78cc92",
+  "seed": 20261128,
+  "epochs": 12,
+  "steps_per_epoch": 128,
+  "batch_size": 96,
+  "optimizer": "AdamW",
+  "learning_rate": 0.0003,
+  "cosine_min_learning_rate": 3e-05,
+  "weight_decay": 0.01,
+  "gradient_clip": 1.0,
+  "risk": 0.1,
+  "utility_temperature": 0.05,
+  "candidate_cap": 13,
+  "source_views_per_query": 5,
+  "source_internal_calibration": "ceil(20% of released Train recordings), first by fixed platform recording hash, never official Val",
+  "calibration_gate": "existing S5/Extent gate on source-internal degraded views with at most 1% anchor Acc50 harms, maximum mean oriented IoU gain, tie prefers fewer replacements",
+  "union_sampler": "32 query-views per platform per batch, deterministic shuffled cycles, exactly the same number of updates and exposures as each single-platform model",
+  "ioupred_adapter": "Transform the predicted corners to the 3EED loader coordinate system and take the enclosing six-dimensional AABB. GT uses the official loader seven-dimensional output. Call the upstream rotated-vs-aligned evaluator.",
+  "supplement": "Exact oriented 3D IoU from full annotation rotations and original prediction rotations in raw LiDAR coordinates.",
+  "union_readouts": [
+    "pooled per-query",
+    "three-platform macro"
+  ],
+  "cross_transfer_readout": "Equal mean of the six single-source off-diagonal directions; Union training excluded",
+  "target_protocol": "One top-1 output per official single-object query. Both code and model settings frozen before any target labels are consumed by scoring."
+}
