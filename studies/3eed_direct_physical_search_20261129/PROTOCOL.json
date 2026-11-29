@@ -1,0 +1,10 @@
+{
+  "reference": "Shared Extent frozen at 2e29b78857866d56bb90ca4f680838101c8bc7cd. Use same released 3EED Val and frozen Qwen readouts.",
+  "ground": "Existing deterministic 96-trial terrain fit on the original lidar sample. Transform the plane from the model sampling frame to raw LiDAR frame. Place each upright box bottom at ground height evaluated at its center.",
+  "poses": "Qwen upright yaw and its pi/2 rotation. Cross both with Qwen raw-length prior (vertical axis identified from the sensor-frame rotation) and enclosing upright dimensions. Both derived only from cached Qwen, with no Shared Extent box.",
+  "centers": "Use Qwen-rectangle z-buffered returns and a sensor-XY lattice with step=clip(.25*min(raw length, raw width),.15,.50) metres. Vote for centers in a disk around each occupied return cell with the maximum prior horizontal half-diagonal plus half a grid cell. Retain the top 512 centers by return count, stable lexicographic ties. Use positive projected 2D IoU for candidate eligibility.",
+  "selection": "Maximize clipped projected AABB IoU times the average hit-weighted exp(-abs(return_z-entry_z)/.30m). Use up to 128 deterministic, evenly spaced z-buffer cells in the Qwen window. Misses contribute zero. Break score ties by projection IoU and then by fixed candidate order.",
+  "fallback": "If no usable 2D box, ground, rays or eligible search candidate exists, use Qwen upright. If no valid 3D readout, predict no box. No distinct object-category routes.",
+  "evaluation": "All 9694 released single-object 3EED Val queries. Seal label-free pools and selected indices before reading any labels. Official and oriented physics-only and pool Oracle, pooled and per platform. No target tuning, no training, no new Qwen calls.",
+  "timing": "Compare the same fixed 40 queries per platform with Shared Extent, alternating order on a single CPU process. Count candidate generation and search scoring for Direct, baseline geometry only. Also record Direct per-query search time separately. Omit Qwen and Verifier."
+}
