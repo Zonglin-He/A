@@ -1,6 +1,6 @@
 # 新工作区运行 3EED Qwen 单帧指代
 
-本机工作区位于 `/home/administ/3eed`，研究代码位于 `qwen-3eed`。运行器默认执行 **Direct Physical Box Search**。冻结 Qwen 提供二维指代与三维先验。随后在拟合地面上搜索接地候选框，按二维投影与射线一致性的乘积选框。 [论文主方法登记](../../QWEN_PAPER_METHOD.json) · [数学方法和正式结果](../../studies/3eed_direct_physical_search_20261129/PAPER_METHOD_RESULTS.md)
+本机工作区位于 `/home/administ/3eed`，研究代码位于 `qwen-3eed`。默认论文入口为 **Lean Shared Extent**。冻结 Qwen 提供二维指代与三维先验，LiDAR 产生观测等价候选，源域训练的关系核验器选择最终框。 [论文主方法登记](../../QWEN_PAPER_METHOD.json) · [正式结果](../../studies/3eed_lean_paper_20261129/PAPER_EXPERIMENTS_ZH.md)
 
 ## 环境
 
@@ -77,7 +77,7 @@ run_dir="$run_root/output"
 
 准备阶段通过公开账本中的匿名 UID 匹配 Ordinary Validation 原始帧槽位，按平台和路径排序，每个烟测帧取一条描述。保存到推理清单的内容只有图像、LiDAR、相机白名单字段、原始描述、相机视角、固定采样种子和 UID。评分命令先验证预测和清单的 SHA-256，再打开对应标注槽位。两个现有评分实现交叉检查直立有向 IoU，报告严格的 `>0.25`、`>0.50` 和 mIoU，汇总时平台等权。解析失败的预测计为零。
 
-默认 `predictions.json` 仅记录 `direct_physical_box_search`，每条含两项 Qwen 读出、最终框、候选数和物理评分。Qwen 每两条描述交错组批。`seal.json` 记录登记、清单及输入文件哈希。上面的 `score` 命令用于有向 IoU 烟测。论文使用 9,694 条公开 Val 的官方 single-object 评价，复跑方法详见实验报告。 [完整 3EED 评估](../../studies/3eed_direct_physical_search_20261129/REPORT_ZH.md)
+默认 `predictions.json` 记录 `lean_shared_extent`，每条含两项 Qwen 读出、最终框、候选数量及选择索引。Qwen 每两条描述交错组批。`seal.json` 记录登记、清单及输入文件哈希。上面的 `score` 命令用于有向 IoU 烟测。论文使用 9,694 条可用 Val 的官方单目标评价。 [完整 3EED 评估](../../studies/3eed_lean_paper_20261129/PAPER_EXPERIMENTS_ZH.md)
 
 用 `predict --method extent-attention1` 回放旧论文入口。`--method extent-anchor8`、`--method s5-pass` 和 `--method minimal-d` 分别回放其他封存入口。`prepare_ordinary.py --all` 准备历史 Ordinary Validation 账本的 9,310 条成员。原研究组批次序按各自协议及封存读取。 [历史 ExtentAttention1 登记](../../studies/3eed_s5_simplification_20261128/EXTENT_ATTENTION1_REGISTRATION.json) · [历史 Minimal-D 登记](../../QWEN_CURRENT_METHOD.json)
 

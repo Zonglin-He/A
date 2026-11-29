@@ -14,7 +14,7 @@ git log -1 --oneline
 
 ## 核对当前方法
 
-S5-pass 代码在 `research/3eed-hypothesis-verification-20261128`。使用 [论文登记](../QWEN_PAPER_METHOD.json) 核对冻结 Qwen 修订、默认 `s5_pass` 入口和 [Verifier 权重哈希](../studies/3eed_minimal_verifier_20261128/S5_PASS_METHOD_LOCK.json)。可按 [3EED 推理和评分说明](../tools/3eed_recovery/README.md) 从本机资产恢复权重并复跑。
+使用 [论文登记](../QWEN_PAPER_METHOD.json) 核对冻结 Qwen 修订、默认 `lean_shared_extent` 入口和 [四源 Verifier 权重哈希](../studies/3eed_lean_paper_20261129/METHOD_LOCK.json)。可按 [3EED 推理和评分说明](../tools/3eed_recovery/README.md) 从本机资产恢复权重并复跑。
 
 | 要运行的内容 | 准备方式 |
 | --- | --- |
