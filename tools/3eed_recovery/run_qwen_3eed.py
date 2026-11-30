@@ -28,14 +28,19 @@ ARMS = HISTORIC_ARMS  # Imported by historical study runners.
 # Historical studies bind the Minimal-D registration by exact path and SHA.
 REGISTRATION = ROOT / "QWEN_CURRENT_METHOD.json"
 PAPER_REGISTRATION = ROOT / "QWEN_PAPER_METHOD.json"
+FINAL_PAPER_REGISTRATION = ROOT / "QWEN_FINAL_METHOD.json"
+PAPER_CANDIDATE_REGISTRATION = ROOT / "QWEN_PAPER_CANDIDATE.json"
 S5_REGISTRATION = STUDIES / "3eed_minimal_verifier_20261128/S5_PASS_REGISTRATION.json"
 LIGHT_REGISTRATION = STUDIES / "3eed_s5_simplification_20261128/EXTENT_ANCHOR8_REGISTRATION.json"
 EXTENT_ATTENTION_REGISTRATION = STUDIES / "3eed_s5_simplification_20261128/EXTENT_ATTENTION1_REGISTRATION.json"
 PREDICTION_REGISTRATIONS = {
-    "paper": PAPER_REGISTRATION, "extent-attention1": EXTENT_ATTENTION_REGISTRATION,
+    "paper": FINAL_PAPER_REGISTRATION if FINAL_PAPER_REGISTRATION.exists() else PAPER_REGISTRATION,
+    "lean-a": PAPER_REGISTRATION, "extent-attention1": EXTENT_ATTENTION_REGISTRATION,
     "extent-anchor8": LIGHT_REGISTRATION,
     "s5-pass": S5_REGISTRATION, "minimal-d": REGISTRATION,
 }
+if PAPER_CANDIDATE_REGISTRATION.exists():
+    PREDICTION_REGISTRATIONS["lean-d"] = PAPER_CANDIDATE_REGISTRATION
 INPUT_FIELDS = {"uid", "target", "text", "rgb", "points", "calibration", "suffix", "seed"}
 CAMERA_FIELDS = {"image_intrinsic", "image_extrinsic", "camera_distortion"}
 
@@ -98,7 +103,15 @@ def height_2d_registration(current):
     return path, previous
 
 
-def registered_predictor(method, *, verifier_weights=None):
+def verifier_checkpoint(method, lock, source):
+    if source is None:
+        return lock.get("checkpoint")
+    if source not in lock.get("source_checkpoints", {}):
+        raise ValueError(f"{method['method']} has no locked {source} Verifier")
+    return lock["source_checkpoints"][source]
+
+
+def registered_predictor(method, *, verifier_weights=None, verifier_source=None):
     """Load a locked geometry readout after source_paths has set up the environment."""
     entry = method["prediction_entry"]
     path = checked_file(entry)
@@ -108,8 +121,8 @@ def registered_predictor(method, *, verifier_weights=None):
     for filename, expected in lock["config"]["historical_geometry"].items():
         checked_file(dict(file=filename, sha256=expected))
     kwargs = dict(entry["kwargs"])
-    if "checkpoint" in lock:
-        checkpoint = lock["checkpoint"]
+    checkpoint = verifier_checkpoint(method, lock, verifier_source)
+    if checkpoint is not None:
         path_override = Path(verifier_weights) if verifier_weights is not None else ROOT.parent / checkpoint["workspace_path"]
         if not path_override.is_file():
             raise FileNotFoundError(f"Missing registered Verifier checkpoint: {path_override}. Use --verifier-weights to supply the locked file.")
@@ -172,12 +185,20 @@ def predict(args):
     from run_original_schedule import load_model, predict as qwen_predict
 
     weights = getattr(args, "verifier_weights", None)
-    standalone = method.get("standalone", False)
+    source = getattr(args, "verifier_source", None)
+    standalone = method.get("standalone", False) or registration == PAPER_CANDIDATE_REGISTRATION
     checkpoint_receipt = {}
     if standalone:
-        current = registered_predictor(method, verifier_weights=weights)
+        current = registered_predictor(method, verifier_weights=weights, verifier_source=source)
+        checkpoint = verifier_checkpoint(method, read(checked_file(method["method_lock"])), source)
+        if checkpoint is not None:
+            checkpoint_receipt["verifier_checkpoint_sha256"] = checkpoint["sha256"]
+            if source is not None:
+                checkpoint_receipt["verifier_source"] = source
         arms = (method["method"],)
     else:
+        if source is not None:
+            raise ValueError("--verifier-source requires a standalone registered Verifier")
         baseline = read(REGISTRATION)
         _, previous = height_2d_registration(baseline)
         frozen = read(ROOT / baseline["controls"]["frozen"]["method_lock"])["entry"]
@@ -287,13 +308,14 @@ def score(args):
         if extent["method"] != control["method"]:
             raise ValueError("The archived extent-plus-2D method differs from its registration")
         registered_arms[digest(extent_path)] = ((*old_arms, extent["method"]), extent["method"])
-    for path in (PAPER_REGISTRATION, EXTENT_ATTENTION_REGISTRATION, LIGHT_REGISTRATION, S5_REGISTRATION):
+    for path in set(PREDICTION_REGISTRATIONS.values()) - {REGISTRATION}:
         registered = read(path)
         sha = digest(path)
         name = registered["method"]
-        registered_arms[sha] = ((name,) if registered.get("standalone", False) else (*current_arms, name), name)
+        standalone = registered.get("standalone", False) or path == PAPER_CANDIDATE_REGISTRATION
+        registered_arms[sha] = ((name,) if standalone else (*current_arms, name), name)
         if seal["method_sha256"] == sha:
-            checkpoint = read(checked_file(registered["method_lock"])).get("checkpoint")
+            checkpoint = verifier_checkpoint(registered, read(checked_file(registered["method_lock"])), seal.get("verifier_source"))
             if seal.get("verifier_checkpoint_sha256") != (checkpoint["sha256"] if checkpoint else None):
                 raise ValueError("Verifier checkpoint in the prediction seal differs from the method lock")
             entry = registered["prediction_entry"]
@@ -373,6 +395,7 @@ def main():
     infer.add_argument("--model-dir", required=True, type=Path)
     infer.add_argument("--method", choices=PREDICTION_REGISTRATIONS, default="paper")
     infer.add_argument("--verifier-weights", type=Path)
+    infer.add_argument("--verifier-source", choices=(*PLATFORMS, "union"))
     evaluate = subparsers.add_parser("score")
     evaluate.add_argument("--run", required=True, type=Path)
     evaluate.add_argument("--dataset", required=True, type=Path)

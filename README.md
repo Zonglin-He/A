@@ -1,38 +1,30 @@
 # Qwen 单帧三维指代
 
-## 当前论文主方法候选
+论文主方法为 **Lean Shared Extent（F）**。冻结 Qwen3-VL 提供二维指代和三维先验。物理绑定优先使用 Fit-only 层次区域，未找到有效区域时使用深度窗。同一套 Qwen/PCA 朝向与共享观测区间构造候选，再由 160,705 参数的单层关系核验器直接选框。
 
-**Lean Shared Extent · 层次绑定与 Qwen/PCA（D）** 已在 9,694 条历史曝光的公开 Val 查询上完成四源评估。六方向等权官方 Acc@25 / Acc@50 / mIoU 为 **57.48% / 26.86% / 30.68%**。新候选使用 Fit-only 层次支持、逐区域双朝向和统一观测等价构框。最近的深度窗回退是独立对照。
-
-[候选登记](QWEN_PAPER_CANDIDATE.json) · [深度窗回退对照及四源矩阵](studies/3eed_lean_depth_fallback_20261130/REPORT_ZH.md) · [候选推理入口](studies/3eed_lean_depth_fallback_20261130/README.md)
-
-## 已归档的 Lean A 论文版本
-
-论文主方法为 **Lean Shared Extent**。冻结 Qwen3-VL 提供二维指代和度量几何先验。用 LiDAR 生成观测等价假设，在候选池内由单层关系 Attention 选择最终框。只训练源域 Verifier，新增 160,705 个可训练参数。
-
-[论文主方法登记](QWEN_PAPER_METHOD.json) · [公开方法主表](studies/3eed_lean_paper_20261129/MAIN_TABLE_ZH.md) · [论文实验](studies/3eed_lean_paper_20261129/PAPER_EXPERIMENTS_ZH.md) · [执行清单](studies/3eed_lean_paper_20261129/CHECKLIST_ZH.md)
+[论文主方法登记](QWEN_FINAL_METHOD.json) · [方法](studies/3eed_lean_f_paper_20261130/METHOD_ZH.md) · [外部方法主表](studies/3eed_lean_f_paper_20261130/MAIN_TABLE_ZH.md) · [消融报告](studies/3eed_lean_f_paper_20261130/REPORT_ZH.md)
 
 ## 推理入口
 
-[3EED 运行器](tools/3eed_recovery/README.md) 的 `predict` 默认运行 `lean_shared_extent`。已有冻结 Qwen 回复时，可从仓库根目录运行：
+[3EED 运行器](tools/3eed_recovery/README.md) 的 `predict --method paper` 使用 F。默认加载 Union 核验器，可用 `--verifier-source waymo`、`drone` 或 `quad` 选择单源权重。已有两次冻结 Qwen 回复时，可从仓库根目录运行：
 
 ```python
 from pathlib import Path
 import sys
 
 sys.path.insert(0, "tools/3eed_recovery")
-from run_qwen_3eed import PAPER_REGISTRATION, read, registered_predictor, source_paths
+from run_qwen_3eed import FINAL_PAPER_REGISTRATION, read, registered_predictor, source_paths
 
 source_paths(Path("../assets/upstream-3eed"))
-predict = registered_predictor(read(PAPER_REGISTRATION))
+predict = registered_predictor(read(FINAL_PAPER_REGISTRATION))
 prediction = predict(frame, replies)
 ```
 
-`prediction["box"]` 返回原始 LiDAR 坐标中的 `[x, y, z, length, width, height, yaw]`。输出附有候选数、选择索引和当前读出状态。已归档入口可用 `--method extent-attention1`、`--method extent-anchor8`、`--method s5-pass` 或 `--method minimal-d` 回放。
+`prediction["box"]` 返回原始 LiDAR 坐标中的 `[x, y, z, length, width, height, yaw]`。输出附候选数、选择索引和读出状态。`--method lean-d` 回放无深度窗回退消融。Lean A 与早期 Shared Extent 的研究材料留档。 [D 回退对照](studies/3eed_lean_depth_fallback_20261130/REPORT_ZH.md) · [Lean A 历史登记](QWEN_PAPER_METHOD.json) · [历史 Shared Extent](studies/3eed_shared_extent_table2_20261129/REPORT_ZH.md)
 
 ## 论文结果
 
-公开 3EED Val 共 9,694 条可用查询。Union 官方 Acc@25 / Acc@50 / mIoU 为 **62.63% / 27.77% / 33.31%**。完整四源矩阵、同查询外部重评与核心消融见[正式论文实验](studies/3eed_lean_paper_20261129/PAPER_EXPERIMENTS_ZH.md)。
+在 9,694 条可用公开 Val 查询上，官方六方向零样本迁移等权 Acc@25 / Acc@50 / mIoU 为 **59.96% / 27.40% / 32.01%**。Union 按查询加权成绩为 **63.88% / 32.53% / 35.21%**。当前 Val 有项目研发曝光，独立确认待完成。 [四源训练矩阵和同查询外部重评](studies/3eed_lean_f_paper_20261130/MAIN_TABLE_ZH.md)
 
 ## 历史射线加顶缩的 Ordinary Validation
 

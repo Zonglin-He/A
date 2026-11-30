@@ -1,0 +1,19 @@
+{
+  "method": "F: hierarchical Fit binding with depth-window fallback, per-region Qwen/PCA, and the frozen shared-extent ranker",
+  "comparators": {
+    "D": "Remove the depth-window fallback only; use the archived matched four-source checkpoints.",
+    "ordinary_rel": "Replace each distinct projected extent with an ordinary multiplicative extent at the same anchor, keeping each reference and the number of candidates. Fit the original relationship-aware ranker.",
+    "equivalent_mlp": "F candidate pool with the archived 160705-parameter independent MLP and identical source fit.",
+    "ordinary_mlp": "Matched ordinary candidate pool with the same independent MLP.",
+    "equivalent_self": "F candidates with one self-attention block. Remove pairwise bias and value projections while keeping all node features and the same learning objective.",
+    "single": "Use only the first region's Qwen-heading frame with its valid prior projection, or the reference if the prior projection is absent. No learned selection."
+  },
+  "ordinary_multipliers": [
+    0.85,
+    1.15
+  ],
+  "fixed": "F, Qwen replies, source Train and calibration recordings, original five views, target query roster, 1536 updates per new model, tau .025, source-only selection and balanced Union.",
+  "target": "Predictions sealed before opening target labels. Official 3EED and oriented supplement. Paired recording-cluster bootstrap. All available 9694 target queries previously exposed.",
+  "external": "Rejoin existing label-blind 3EED and Frozen Qwen predictions on exact ordered query identities; separate official released Union model from source-calibrated matched runs. Retain verified independent external port separately.",
+  "collision_policy": "Try each original perturbation, then .925 and 1.075; rare remaining collisions use two fixed 24-point grids [.80,.90] and [1.10,1.20] in order. Preserve the exact candidate count."
+}

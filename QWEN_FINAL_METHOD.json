@@ -1,0 +1,58 @@
+{
+  "method": "lean_shared_extent_hierarchy_pca_depth_fallback",
+  "display_name": "Lean Shared Extent",
+  "variant": "F",
+  "status": "paper_main_method",
+  "selected_by": "user",
+  "selected_on": "2026-11-30",
+  "scope": "3EED single-object grounding, Fit-only hierarchical support with depth fallback, per-region Qwen/PCA and shared extent hypotheses",
+  "model": {
+    "checkpoint": "Qwen/Qwen3-VL-4B-Instruct",
+    "revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+    "protocol": "studies/3eed_qwen_full_ordinary_validation_20261121/PROTOCOL.json"
+  },
+  "prediction_entry": {
+    "file": "studies/3eed_lean_depth_fallback_20261130/candidate_entry.py",
+    "sha256": "3ad03d1ba47d550cfb483a34fc7c72d69ca77ea8ec5088ec07fbc3e9e5d44124",
+    "function": "predict",
+    "kwargs": {
+      "depth_fallback": true
+    }
+  },
+  "method_lock": {
+    "file": "studies/3eed_lean_f_paper_20261130/METHOD_LOCK.json",
+    "sha256": "93d1d94e47ad94a7c355e87d08b056c0d0182fa31d1fa5a9c407569bdcdfc7e7"
+  },
+  "trainable_parameters": 160705,
+  "standalone": true,
+  "protocol": {
+    "file": "studies/3eed_lean_f_paper_20261130/PROTOCOL.json",
+    "sha256": "5733cef602bc044e5397efb525992ede3b6dbe1668d42b939d6716dbe1b4c59c"
+  },
+  "evaluation": {
+    "queries": 9694,
+    "metric": "Released 3EED single-object evaluator",
+    "history": "Development selection on previously exposed public Val; independent confirmation pending. Four listed Vehicle Val recordings are absent from the release.",
+    "union_query_pooled": {
+      "acc25": 63.88487724365587,
+      "acc50": 32.52527336496802,
+      "miou": 35.214662959369164,
+      "n": 9694
+    },
+    "cross_platform_six_direction_macro": {
+      "acc25": 59.95816731875288,
+      "acc50": 27.397993088311484,
+      "miou": 32.01237364395368
+    }
+  },
+  "controls": {
+    "no_depth_fallback": {
+      "file": "QWEN_PAPER_CANDIDATE.json",
+      "sha256": "2ae6b353d5994f96a2901645bf5c5fbae316145270580764b4f5343f4ab913b9"
+    },
+    "lean_a_archive": {
+      "file": "QWEN_PAPER_METHOD.json",
+      "sha256": "7156bed0a361b7fd62ed0afc52e3dc73dffc1f16e6ff6b72ad6321f349fd4519"
+    }
+  }
+}

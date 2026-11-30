@@ -1,0 +1,39 @@
+{
+  "task": "3EED Table 2 single-object grounding, primary six source-only cross-platform transfers",
+  "ours_base": "11c6979d0d17b957ebb420a5f9ff5bbea936628b",
+  "benchmark_commit": "843a901f5367a6be5cc484b97c6ecad462961dfa",
+  "qwen": "Qwen/Qwen3-VL-4B-Instruct@ebb281ec70b05090aa6165b016eac8ec08e71b17",
+  "primary_order": ["waymo_to_drone", "waymo_to_quad", "drone_to_waymo", "drone_to_quad", "quad_to_waymo", "quad_to_drone"],
+  "available_val": {"waymo": 3782, "drone": 2984, "quad": 2928, "total": 9694},
+  "available_val_recordings": {"waymo": 93, "drone": 2, "quad": 3},
+  "source_fit_and_calibration": {"waymo": [2924, 758], "drone": [3192, 922], "quad": [4151, 781]},
+  "aggregation": ["query-weighted pooled", "equal platform macro", "equal six-transfer macro"],
+  "evaluation": {
+    "primary_iou": "utils.eval_det.iou3d_rotated_vs_aligned in the released coordinate convention",
+    "supplemental_iou": "exact oriented 3D intersection",
+    "thresholds": [0.25, 0.50],
+    "threshold_comparator": ">",
+    "missing_prediction": "zero",
+    "join": "benchmark expression UID with platform, recording, frame, ground_info slot and exact expression validated by the roster",
+    "bootstrap": "20,000 paired draws within platform at recording level, shared target draws for repeated target domains"
+  },
+  "released_3eed": {
+    "archive_sha256": "c9ab8ab90517a44379976a3a9a136a1d84bade4abf6dc2c7123b8b33d2dd79ef",
+    "weight_sha256": "bfdedb97971fb31640c5a78790716dc9547953caa646489138f048375e645ec8",
+    "train": "Union",
+    "primary_selection": "last-layer contrastive probability summed over first recognized noun, or utterance tokens if absent, fixed input-only evaluation adapter",
+    "secondary_selection": "offline last-layer contrastive ranking over target-class synonym token span, separately labeled as the author's class-assisted evaluator diagnostic",
+    "local_match_eligibility": "supplementary Union only"
+  },
+  "matched_3eed": {
+    "initialization": "independent fresh 3EED plus generic frozen RoBERTa per source, no Union task checkpoint initialization",
+    "model": "public implementation and source scripts, 256 queries, six decoder layers",
+    "fit": "100 epochs, effective batch 24, FP32, AdamW, 0.001 point backbone LR, 0.0001 grounding LR, 0.0005 weight decay, official step schedule",
+    "model_selection": "Acc@50 and mIoU tie-break, held-out recordings from source Train only",
+    "source_calibration_every_epochs": {"waymo": 10, "drone": 5, "quad": 10},
+    "notes": "The public paper describes 1,024 queries and provides a 100-epoch budget. We use the released training scripts' 256 queries and record the config difference."
+  },
+  "target_inputs": "observed sensor and language inputs only during forward. Seal outputs before offline target evaluation.",
+  "historical_val_exposure": true,
+  "not_for_analytics_submission": "raw data, labels, Qwen replies, learned checkpoints and per-query outputs remain local"
+}
