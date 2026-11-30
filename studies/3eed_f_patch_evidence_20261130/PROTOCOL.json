@@ -1,0 +1,16 @@
+{
+  "panel": "Per platform, 192 source Train queries, 64 recording-held source calibration queries, 192 released Val queries. Deterministic hash order, round-robin by recording, one query per recording/frame directory; exclude missing RGB or LiDAR inputs before selection. Previously exposed diagnostic Val.",
+  "arms": {
+    "F0": "Published F, original 4px retention and evidence roles",
+    "F1": "All valid projected returns, original roles",
+    "F2": "All projected returns shared for Fit and Selection, no Audit role; seeded 16384 point scene budget remains",
+    "F3": "F2 plus original 16px premerge patch-to-returns correspondence, a geometry-invariant control",
+    "F4": "F3 plus ground point prompts and LiDAR robust weighted terrain fitting",
+    "F5": "F4 plus min-spanning-region edge multiplier 1 + 0.5 * (1 - cosine) for edges with both endpoints in the image",
+    "F6": "F5 plus three patch-derived scalar features through a small additive node projection, same Attention width and head"
+  },
+  "qwen": "Reuse all sealed 2D/3D reads. Use the same frozen Qwen checkpoint for one image-level sparse ground point prompt and extract the final premerge vision block output from that same forward. No segmentation model and no per-patch LiDAR thinning.",
+  "verifier": "Compare the archived F0 head on original geometry features and matched Union heads trained on this source panel. Same seed, source calibration, five perturbation views, 1536 updates, batch 96, soft-label CE tau .025. F3 shares F2 fitted and frozen outputs by construction. F6 frozen visual residual is zero; the matching trained variant learns the projection.",
+  "metrics": "Official 3EED Acc25, Acc50, mIoU, candidate Oracle mIoU, and oriented supplement. Correct-instance recall is diagnostic proxy: at least one selected physical region has at least half its sampled points within the annotated oriented box; duplicate frames excluded in panel selection. Bootstrap by recording. All target pools and predictions sealed before offline labels.",
+  "scope": "Frozen F production and final manuscript unaffected by this diagnostic. No VLM updates or test-time adaptation. Record cost for image-level additional prefill, plus local geometry and feature timings. No target variant selection."
+}
