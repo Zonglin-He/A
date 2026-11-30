@@ -1,0 +1,223 @@
+{
+  "status": "frozen_primary_research_candidate",
+  "variant": "P3",
+  "display_name": "Six-Face Multimodal Reconstruction without LiDAR Soft Anchors",
+  "frozen_on": "2026-11-30",
+  "decision": {
+    "scope": "3EED Val nominal Qwen size prior",
+    "basis": "User accepts the recorded accuracy loss to prioritize simplicity and a unified geometric constraint model.",
+    "change_from_P2": "Remove the terrain soft-anchor row and its reliability computation from every pose fit.",
+    "external_panels_retained_for_reporting": true,
+    "external_panels_used_for_candidate_selection": false
+  },
+  "entry": {
+    "file": "studies/3eed_p3_no_ground_anchor_20261130/p3_predict.py",
+    "sha256": "1cd13dfb110fe34a3f89a846b1b003a9a43d2ad5104c67eaeb508d94466076bc",
+    "function": "predict",
+    "input": "frame, cached Qwen replies",
+    "nominal_size_prior_factor": 1.0
+  },
+  "method_and_decision_notes": {
+    "file": "studies/3eed_p3_no_ground_anchor_20261130/CANDIDATE_ZH.md",
+    "sha256": "259f6147fb63a4b31f6b820286bc605e156400f6f27b3b06e725616653726e40"
+  },
+  "fixed_baseline_commit": "917ec03a9c1082590efccdce8afbed9008dbeaf9",
+  "dependency_pins": [
+    {
+      "file": "studies/3eed_p2_simplified_20261130/p2_predict.py",
+      "sha256": "57e9052678f667567075a00651dbb6ab115aa8b3583f3614e20934103bf8b87d"
+    },
+    {
+      "file": "studies/3eed_p_geometry_diagnosis_20261130/p_reconstruction.py",
+      "sha256": "7d881c0005e0288d7701d76fe8ca6bccd2347babb76555379078bce5bfd0a0de"
+    },
+    {
+      "file": "studies/3eed_reliability_fusion_20261130/fusion.py",
+      "sha256": "409af1cc44484a26ffef015cd203832a154df5882504a888a37af4c062deab42"
+    },
+    {
+      "file": "studies/3eed_six_face_qp_20261130/six_face.py",
+      "sha256": "c710f7b73b09078e1bd645ed2879869254109dd4a5df2776cf7f52d10d2753e9"
+    },
+    {
+      "file": "studies/3eed_evidence_centric_20261130/reconstruct.py",
+      "sha256": "f6910888bf216643073f71f488f0a150c3be4c6179e88cfa04b18332be1076ab"
+    }
+  ],
+  "qwen_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+  "extra_model_calls": 0,
+  "new_model_parameters": 0,
+  "training_steps": 0,
+  "geometry": {
+    "binding": [
+      "Qwen 2D ROI",
+      "ground filtering",
+      "weighted depth KDE",
+      "MAD trimming"
+    ],
+    "ground_use": "Binding and foreground filtering only.",
+    "liDAR": "Hard bounds on six faces from trimmed per-axis support quantiles.",
+    "reconstruction_objective": [
+      "RGB visual frustum",
+      "VLM width prior",
+      "weak center regularizer"
+    ],
+    "LiDAR_face_soft_anchors": [],
+    "LiDAR_face_reliability_weighting": false,
+    "yaw_ranking": "Inherited normalized fit residual plus capped first-hit residual",
+    "first_hit_equivalence_guaranteed": false,
+    "six_face_optimizer_frozen": true
+  },
+  "ablation": {
+    "variant": "P2",
+    "entry": {
+      "file": "studies/3eed_p2_simplified_20261130/p2_predict.py",
+      "sha256": "57e9052678f667567075a00651dbb6ab115aa8b3583f3614e20934103bf8b87d",
+      "function": "predict"
+    },
+    "only_experimental_change": "The ground soft anchor and its existing reliability weight are enabled where applicable.",
+    "history": {
+      "file": "studies/3eed_p2_simplified_20261130/results.json",
+      "sha256": "2c9c0c3b5a1ceb82c6c40db1fcf406163e3332be504ccaa7b5e00af1d6a1baf0"
+    }
+  },
+  "historical_candidates": [
+    {
+      "file": "QWEN_P1_CANDIDATE.json",
+      "sha256": "c5bb68e04bb86b54c4b2c4e4bdd8ff0c339a01c897a801b5f638ba15385a7a76"
+    },
+    {
+      "file": "QWEN_C3_LITE_B_CANDIDATE.json",
+      "sha256": "b8787f7d4c33de0da7da4534f8ea3ee23b5186a8377df3eecf4d6baab97c16be"
+    }
+  ],
+  "audit": {
+    "three_panels_previously_exposed": true,
+    "nominal_predictions_verified": 9981,
+    "missing_boxes_retained": 245,
+    "only_nominal_1_0_evaluated_for_P3": true,
+    "verification": {
+      "file": "studies/3eed_p3_no_ground_anchor_20261130/freeze-verification.json",
+      "sha256": "b1e95891c757349681a271a70d3c075d90bc15a2c79c4e26728a03d3b13dc273"
+    },
+    "original_ablation_report": {
+      "file": "studies/3eed_p3_no_ground_anchor_20261130/REPORT_ZH.md",
+      "sha256": "96ac826efc01edf7db96f4178e10c8f82940147ce8b196be0eaa662eaa3b721c"
+    },
+    "all_results_including_negative": {
+      "file": "studies/3eed_p3_no_ground_anchor_20261130/results.json",
+      "sha256": "ba5f1dfebe444065fe06226d8df8b66708a7c8c36cea5092dc845c6cff068ee5"
+    },
+    "nominal_panel_results": {
+      "3EED_official": {
+        "miou": {
+          "P2": 33.85355982321444,
+          "P3": 33.45369588203456,
+          "effect": {
+            "pp": -0.39986394117987323,
+            "ci95": [
+              -0.9690132586515927,
+              0.13493071076262755
+            ]
+          }
+        },
+        "acc25": {
+          "P2": 63.678564060243446,
+          "P3": 64.06024344955642,
+          "effect": {
+            "pp": 0.38167938931297707,
+            "ci95": [
+              -0.6555183288086274,
+              1.5451661109679995
+            ]
+          }
+        },
+        "acc50": {
+          "P2": 29.70909841138849,
+          "P3": 28.584691561790798,
+          "effect": {
+            "pp": -1.1244068495976893,
+            "ci95": [
+              -2.3351101767025306,
+              -0.027177016807131648
+            ]
+          }
+        }
+      },
+      "Mono3DRefer_oriented": {
+        "miou": {
+          "P2": 36.58713154437813,
+          "P3": 34.41068600209553,
+          "effect": {
+            "pp": -2.1764455422825963,
+            "ci95": [
+              -3.0885901886868568,
+              -0.915525573618648
+            ]
+          }
+        },
+        "acc25": {
+          "P2": 60.10362694300518,
+          "P3": 60.10362694300518,
+          "effect": {
+            "pp": 0.0,
+            "ci95": [
+              -2.098086124401914,
+              2.238889632554714
+            ]
+          }
+        },
+        "acc50": {
+          "P2": 44.559585492227974,
+          "P3": 40.41450777202073,
+          "effect": {
+            "pp": -4.145077720207254,
+            "ci95": [
+              -6.912503676831062,
+              -1.098901098901099
+            ]
+          }
+        }
+      },
+      "KITTI_oriented": {
+        "miou": {
+          "P2": 44.79202117686935,
+          "P3": 42.03479566531299,
+          "effect": {
+            "pp": -2.757225511556372,
+            "ci95": [
+              -6.6555620243753335,
+              0.7432550844334312
+            ]
+          }
+        },
+        "acc25": {
+          "P2": 93.61702127659575,
+          "P3": 92.5531914893617,
+          "effect": {
+            "pp": -1.0638297872340425,
+            "ci95": [
+              -4.0,
+              0.0
+            ]
+          }
+        },
+        "acc50": {
+          "P2": 28.723404255319153,
+          "P3": 23.404255319148938,
+          "effect": {
+            "pp": -5.319148936170213,
+            "ci95": [
+              -12.415948275862068,
+              3.7037037037037033
+            ]
+          }
+        }
+      }
+    }
+  },
+  "future_research_focus": [
+    "Use of world knowledge from the frozen VLM",
+    "Semantic–physical binding"
+  ]
+}
