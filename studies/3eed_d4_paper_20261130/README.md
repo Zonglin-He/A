@@ -11,8 +11,11 @@ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
 study=studies/3eed_d4_paper_20261130
 ../.venv/bin/python "$study/core_ablation.py" predict
 ../.venv/bin/python "$study/core_ablation.py" score
+../.venv/bin/python "$study/module_ablation.py" predict
+../.venv/bin/python "$study/module_ablation.py" score
 ../.venv/bin/python "$study/mono_transfer.py" predict
 ../.venv/bin/python "$study/mono_transfer.py" score
+../.venv/bin/python "$study/report.py"
 ```
 
 The live entry check uses the default `tools/3eed_recovery/run_qwen_3eed.py predict` on the 12-query smoke manifest described in the [runner instructions](../../tools/3eed_recovery/README.md). Its timing wraps the existing model loader, each Qwen batch with GPU synchronization, and each geometry call. The [receipt](cli-receipt.json) preserves raw timings.

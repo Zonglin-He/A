@@ -3,6 +3,7 @@ from pathlib import Path
 from statistics import median
 
 from core_ablation import CONTROLS, RUN, base, plan
+from module_ablation import OUT as MODULES, lock as module_lock
 from run_qwen_3eed import D4_REGISTRATION
 
 HERE = Path(__file__).resolve().parent
@@ -22,6 +23,12 @@ def report():
     assert seal["plan"] == base.digest(RUN / "plan.json")
     assert pin["registration"] == base.digest(D4_REGISTRATION)
     stats = results["metrics"]["official"]
+    module_lock()
+    module_seal = base.read(MODULES / "release-seal.json")
+    assert module_seal["plan"] == base.digest(MODULES / "plan.json")
+    assert module_seal["result"] == base.digest(MODULES / "results.json")
+    modules = base.read(MODULES / "results.json")["metrics"]["official"]
+    assert modules["pooled"]["D4"] == stats["pooled"]["D4"]
     mono = base.read(RUN / "mono-results.json")
     assert mono["prediction_seal"]["registration"] == pin["registration"]
     assert mono["prediction_seal"]["payload"] == base.digest(RUN / "mono-predictions.json")
@@ -50,26 +57,26 @@ def report():
         "使用 3EED single-object 官方评价器。两行均使用相同的冻结 Qwen 三维读出，D4 额外使用标定后的实测 LiDAR 回波。",
         "公开 Val 有项目研发曝光，且覆盖发布包内可用查询。",
         "",
-        "## 组件消融",
+        "## 模块消融",
         "",
         "| 设置 | 官方 Acc@25 / Acc@50 / mIoU | 相对 D4 的官方 mIoU（pp，录制级 95% CI） |",
         "| --- | ---: | ---: |",
     ]
-    for arm, name in (("D4", "D4"), ("all_roi", "直接使用整个二维窗"), ("reference_size", "保留参考尺寸"),
-                      ("qwen_yaw_only", "仅 Qwen 朝向")):
-        row = stats["pooled"][arm]
+    for arm, name in (("D4", "D4"), ("all_roi", "移除物理目标选择"),
+                      ("no_amodal_fit", "移除观测约束完整框拟合")):
+        row = modules["pooled"][arm]
         if arm == "D4":
             diff = "—"
         else:
-            low, high = stats["versus_d4"][arm]["pooled"]["miou"]
-            diff = f"{row['miou']-stats['pooled']['D4']['miou']:+.2f} [{low:+.2f}, {high:+.2f}]"
+            low, high = modules["paired"][arm]["pooled"]["miou"]
+            diff = f"{row['miou']-modules['pooled']['D4']['miou']:+.2f} [{low:+.2f}, {high:+.2f}]"
         lines.append(f"| {name} | {fmt(row)} | {diff} |")
     lines += [
         "",
-        "直接用整个二维窗的实测回波构框时，mIoU 降低 14.34 pp，说明限制支持点的深度范围对当前构框有效。",
-        "尺寸投影提高了 mIoU 和 Acc@50。双姿态选择比仅 Qwen 朝向的 mIoU 高 0.41 pp，Acc@50 点估计低 0.36 pp。",
+        "移除物理目标选择时，跳过深度窗，直接把二维框内全部有效回波交给完整的拟合模块。",
+        "移除拟合时，仍选取同一深度窗，以其支持点的三维分量中位数放置 Qwen 原始尺寸和朝向，直接输出三维框。",
         "",
-        "D2 局部高度、D3 硬过滤、D4 无地面处理和 D5 软加权的同查询对照见[地面消融](../3eed_tf2_soft_ground_20261130/REPORT_ZH.md)。",
+        "两组均使用相同的冻结 Qwen 读出与全部 9,694 条可用查询。分平台和有向指标见[模块消融数据](module-results.json)。",
         "",
         "## 在线效率",
         "",
@@ -117,6 +124,8 @@ def report():
     (HERE / "REPORT_ZH.md").write_text("\n".join(lines), encoding="utf-8")
     for name in ("core-results.json", "core-seal.json", "mono-results.json", "cli-receipt.json"):
         (HERE / name).write_bytes((RUN / name).read_bytes())
+    for src, name in (("results.json", "module-results.json"), ("release-seal.json", "module-seal.json")):
+        (HERE / name).write_bytes((MODULES / src).read_bytes())
 
 
 if __name__ == "__main__":
