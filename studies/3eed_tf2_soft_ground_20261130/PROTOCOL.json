@@ -1,0 +1,12 @@
+{
+  "data": "All 9694 available 3EED Val single-object queries (3782 Vehicle, 2984 Drone, 2928 Quadruped). Val is historically exposed.",
+  "comparators": {
+    "D2": "Sealed local seed-height filtering and optional ground-height bottom anchor.",
+    "D3": "Sealed hard Qwen ground-polygon mask and lowest-visible-point bottom anchor.",
+    "D4": "Bypass all ground processing. Maximize the raw count of all returns in a depth window.",
+    "D5": "Use the sealed D3 mask only to score windows at lambda=0.5. Ground-marked returns count 0.5 and all others count 1. Retain every return in the winning window."
+  },
+  "controlled_conditions": "D4 and D5 share frozen target replies, ray set, depth-window width 0.8 times the prior optical depth extent, at least 5 real returns per eligible window, earliest start for tied scores, lowest-visible-point bottom anchor, and the existing dual-pose analytic fit and ray-based selection. Empty ground masks produce exactly D4.",
+  "evaluation": "Seal all predictions before label access. Official evaluator plus oriented IoU. Missing predictions count zero. Query-weighted and platform-macro results. 10000 paired recording bootstrap resamples with the existing seed scheme.",
+  "resources": "Reuse Qwen reply, calibration, and ground polygon caches. No model inference, training, calibration or target-driven weight selection."
+}
