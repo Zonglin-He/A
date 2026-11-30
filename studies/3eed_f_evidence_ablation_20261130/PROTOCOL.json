@@ -1,0 +1,13 @@
+{
+  "protocol": "3EED official single-object. F as registered in QWEN_FINAL_METHOD.json. Previously exposed public Val, 3782 Vehicle + 2984 Drone + 2928 Quad.",
+  "resolution": "Full, 1px, 2px, 4px, 8px. Change nearest-camera-depth thinning for projected in-image returns used in binding votes and ray candidates. At all resolutions the split roles are assigned from the original 4px cells and the sampled 3D cloud for ground/PCA uses the original Fit exclusion. Full retains all valid projected returns.",
+  "partition_at_4px": {
+    "A": "Frozen F. Original distinct Fit / Selection / Audit roles. Audit measurements only in the offline candidate diagnostic.",
+    "B": "Original Fit; original Selection and Audit go to the independent Selection role. No Audit.",
+    "C": "All observations participate in both Fit and Selection. No Audit.",
+    "D": "Original Fit and Selection participate in both Fit and Selection. Original Audit remains held out."
+  },
+  "controls": "Same frozen two Qwen reads, Fit-only binding logic as applicable, depth fallback, main code rules and thresholds, 18 candidates max, geometry scorer, training augmentation, seed and source calibration. Use matched Union Verifier at every level with equal 1536-step budgets. Report per-target platform and pooled official Acc25, Acc50, mIoU, corresponding Oracle, exact oriented scores, overlap diagnostics and recording-paired uncertainty. No target tuning or promotion.",
+  "timing": "Separate single-worker serial warm raw-input geometry plus feature latency sample on a fixed hash-selected subset. No Qwen forward or neural head included in this latency. Cache sharing across arms applies only to bank generation.",
+  "audit": "A and D only. Audit ray instances are associated after region ranking and only evaluated for diagnosis. 'No Audit' is not zero violations. Numerical first-hit match on construction rays remains for all arms."
+}
