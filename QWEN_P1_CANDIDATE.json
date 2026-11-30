@@ -1,0 +1,70 @@
+{
+  "status": "frozen_parallel_paper_candidate",
+  "variant": "P1",
+  "display_name": "Beyond Box Priors: Evidence-Adaptive Reconstruction for Training-Free 3D Visual Grounding",
+  "frozen_on": "2026-11-30",
+  "entry": {
+    "file": "studies/3eed_p1_paper_candidate_20261130/p1_predict.py",
+    "sha256": "31a4bf18ec3afbbe85ff2d774ba4638d0f2a4fe95500cba60a09423254936063",
+    "function": "predict",
+    "input": "frame, cached Qwen replies"
+  },
+  "method": {
+    "file": "studies/3eed_p1_paper_candidate_20261130/METHOD_ZH.md",
+    "sha256": "cf39aa6fe3cfdf5810bf1ce6e496d80e2c4a854e94a68efd677eae0e0ddc5291"
+  },
+  "parallel_candidate": {
+    "file": "QWEN_C3_LITE_B_CANDIDATE.json",
+    "sha256": "b8787f7d4c33de0da7da4534f8ea3ee23b5186a8377df3eecf4d6baab97c16be"
+  },
+  "fixed_baseline_commit": "d9581e76f4eb786eaa31911f84f2eecf8ba761bf",
+  "dependencies": [
+    {
+      "file": "studies/3eed_p_geometry_diagnosis_20261130/p_reconstruction.py",
+      "sha256": "7d881c0005e0288d7701d76fe8ca6bccd2347babb76555379078bce5bfd0a0de"
+    },
+    {
+      "file": "studies/3eed_reliability_fusion_20261130/fusion.py",
+      "sha256": "409af1cc44484a26ffef015cd203832a154df5882504a888a37af4c062deab42"
+    },
+    {
+      "file": "studies/3eed_six_face_qp_20261130/six_face.py",
+      "sha256": "c710f7b73b09078e1bd645ed2879869254109dd4a5df2776cf7f52d10d2753e9"
+    },
+    {
+      "file": "studies/3eed_evidence_centric_20261130/reconstruct.py",
+      "sha256": "f6910888bf216643073f71f488f0a150c3be4c6179e88cfa04b18332be1076ab"
+    }
+  ],
+  "qwen_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+  "extra_model_calls": 0,
+  "new_model_parameters": 0,
+  "training_steps": 0,
+  "fixed_geometry": {
+    "nominal_prior_factor": 1.0,
+    "pose_selection": "unchanged fixed-weight QP selection, including its original top row",
+    "final_refit": "P with final upper-vertical LiDAR soft row set to zero",
+    "bound_constraints": "unchanged robust LiDAR support envelope",
+    "first_hit_equivalence_guaranteed": false,
+    "knowledge_guided_readout_in_pipeline": false
+  },
+  "development_evidence": {
+    "all_panels_previously_exposed": true,
+    "independent_external_validation": false,
+    "prior_factors": [
+      0.75,
+      1.0,
+      1.25
+    ],
+    "queries": 9981,
+    "exact_standalone_replays": 29943,
+    "freeze_verification": {
+      "file": "studies/3eed_p1_paper_candidate_20261130/freeze-verification.json",
+      "sha256": "cf2e0281cb7bfa035e93ba8fab5114bfa70720f768fe89c9cc9a2ed38459c6df"
+    },
+    "paired_results": {
+      "file": "studies/3eed_semantic_boundary_20261130/top-robustness.json",
+      "sha256": "dea203ba17e178b0c6fa6a8dad28810bd8143fd2a38de1879718164f1f67a277"
+    }
+  }
+}
