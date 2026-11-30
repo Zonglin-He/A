@@ -1,0 +1,11 @@
+{
+  "panel": "Frozen H/F-Patch panel of 576 available 3EED Val expressions, 192 per platform, with previously exposed recordings. Reuse Qwen3-VL-4B 2D windows, 3D priors, native patch grid and cached ground marks. No new inference calls or training.",
+  "arms": {
+    "I0": "Archived F6/H0, with the legacy Qwen patch propagation and weighted terrain as the previous single-Qwen control.",
+    "I1": "Directly bind every calibrated in-image LiDAR return in a Qwen-marked patch. Use five nearest returns in the XY plane within 3m, with a median absolute height deviation limit of 0.20m. Query the median height for each foreground point and each candidate's original anchored XY center, and preserve min(visible lower height, ground height) as the box bottom. If locally unsupported, use the archived geometry-only ground plane at that location. The plane is fitted lazily on first demand.",
+    "I2": "Use the same geometry-only plane, F6 patch-aware hierarchy, depth fallback and verifier without a local median. This measures the contribution of Qwen marks with the same fallback as I1."
+  },
+  "scope": "Test only direct sparse ground seeds. Neither I1 nor I2 applies patch prototype propagation, weighted RANSAC, IRLS, pixel-cell downsampling, or separated evidence roles. Regular RANSAC remains as a lazy geometry fallback in I1. No target mask or external VLM participates. Preserve the archived full projected-return association, graph scene sample, Qwen box and prior, per-axis extent projection, point support, ray checks, appearance features and ExtentAttention.",
+  "fixed": "The nearest-neighbor count 5, absolute radius 3m and MAD 0.20m were fixed before scoring. Reuse H's four frozen F6 heads and exact GPU argmax, compare Union and six single-source transfers, preserve all query counts, and do not tune against target scores.",
+  "evaluation": "Official Acc@25/Acc@50/mIoU, official candidate Oracle, oriented IoU, recording-paired intervals, ground and raw-return coverage, and frequency of geometry-only fallback. Keep H and registered F immutable. Complete label-blind predictions on all platforms before reading GT for scoring."
+}
