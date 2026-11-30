@@ -1,0 +1,10 @@
+{
+  "panel": "The same complete 9,694-query available 3EED single-object Val roster used by the sealed TF2 full-Val evaluation. Use its frozen Qwen 2D and 3D replies, image hashes, native patch grid metadata and ground seed coordinates. No new model inference or training.",
+  "arms": {
+    "TF2": "Replay the existing committed full-Val predictions as the paired control.",
+    "D1": "Select only the largest existing depth window (TF2's 0.8 times the Qwen optical-depth prior span, at least five foreground returns). Use the original local ground with geometric-plane fallback, as in TF2. Drop the hierarchy, graph, spanning forest and n_in^2 / n_all scoring.",
+    "D2": "Exactly D1 with only Qwen-seed local ground. No scene sample or global terrain fit. Apply the 0.20 m ground filter only where the original five-neighbour, 3 m and 0.20 m MAD local estimate succeeds. Leave unknown-ground returns eligible. For an anchor without a local height, keep the original reference box's lowest observed support as its bottom."
+  },
+  "controls": "Both variants use the frozen TF2 calibration, near-side reference recovery, Qwen and PCA headings, protected analytic extent projection, first-hit recheck, ray score and tie behaviour. Keep the original native upright Qwen fallback when no depth window is eligible and no box on missing 3D readout.",
+  "report": "Official 3EED strict Acc@25 / Acc@50 / mIoU, optional oriented IoU, per-platform query counts and recording-paired bootstrap. Track whether the global ground fitter is invoked and how much of the 2D window has valid local ground. Seal all target predictions before reading labels. Keep the active TF2 entry frozen during the comparison."
+}
