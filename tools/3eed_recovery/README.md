@@ -1,6 +1,6 @@
 # 新工作区运行 3EED Qwen 单帧指代
 
-本机工作区位于 `/home/administ/3eed`，研究代码位于 `qwen-3eed`。默认论文入口为 **Training-Free Cross-Platform 3D Visual Grounding（TF2）**。冻结 Qwen 提供二维、三维与地面读出，LiDAR 和解析几何完成物理区域选择与姿态恢复。 [当前登记](../../QWEN_TRAINING_FREE_METHOD.json) · [正式配对结果](../../studies/3eed_training_free_20261130/REPORT_ZH.md)
+本机工作区位于 `/home/administ/3eed`，研究代码位于 `qwen-3eed`。默认论文入口为 **D4**。冻结 Qwen 提供目标二维框和三维先验，LiDAR 与解析几何完成回波选取和三维构框。 [当前登记](../../QWEN_D4_METHOD.json) · [全量配对结果](../../studies/3eed_tf2_soft_ground_20261130/REPORT_ZH.md)
 
 ## 环境
 
@@ -77,9 +77,9 @@ run_dir="$run_root/output"
 
 准备阶段通过公开账本中的匿名 UID 匹配 Ordinary Validation 原始帧槽位，按平台和路径排序，每个烟测帧取一条描述。保存到推理清单的内容只有图像、LiDAR、相机白名单字段、原始描述、相机视角、固定采样种子和 UID。评分命令先验证预测和清单的 SHA-256，再打开对应标注槽位。两个现有评分实现交叉检查直立有向 IoU，报告严格的 `>0.25`、`>0.50` 和 mIoU，汇总时平台等权。解析失败的预测计为零。
 
-默认 `predictions.json` 记录 `training_free_observation_constrained`、冻结的语义和地面读出、最终框、候选数量与选择索引。Qwen 的两项指代读出沿用原组批，每批的地面提示使用同一模型并捕获原生 Patch。`seal.json` 记录登记、清单与输入文件哈希。上面的 `score` 命令用于有向 IoU 烟测。官方 3EED 指标由独立的已封存面板评分。 [训练无关方案评估](../../studies/3eed_training_free_20261130/REPORT_ZH.md)
+默认 `predictions.json` 记录 `training_free_depth_window`、冻结 Qwen 的 2D 和 3D 读出、最终框、候选数量与选择索引。D4 使用两项原指代读出，几何阶段使用原图标定和 LiDAR。`seal.json` 记录登记、清单与输入文件哈希。上面的 `score` 命令用于有向 IoU 烟测。官方 3EED 指标由独立的已封存面板评分。 [D4 全量官方评估](../../studies/3eed_tf2_soft_ground_20261130/REPORT_ZH.md)
 
-用 `predict --method lean-d` 回放无深度窗回退消融。`--method lean-a` 与 `--method extent-attention1` 回放历史版本。`--method extent-anchor8`、`--method s5-pass` 和 `--method minimal-d` 分别回放其他封存入口。`prepare_ordinary.py --all` 准备历史 Ordinary Validation 账本的 9,310 条成员。原研究组批次序按各自协议及封存读取。 [历史 ExtentAttention1 登记](../../studies/3eed_s5_simplification_20261128/EXTENT_ATTENTION1_REGISTRATION.json) · [历史 Minimal-D 登记](../../QWEN_CURRENT_METHOD.json)
+显式选历次训练无关入口可用 `--method d4` 或 `--method tf2`。用 `predict --method lean-d` 回放无深度窗回退消融。`--method lean-a` 与 `--method extent-attention1` 回放历史版本。`--method extent-anchor8`、`--method s5-pass` 和 `--method minimal-d` 分别回放其他封存入口。`prepare_ordinary.py --all` 准备历史 Ordinary Validation 账本的 9,310 条成员。原研究组批次序按各自协议及封存读取。 [历史 ExtentAttention1 登记](../../studies/3eed_s5_simplification_20261128/EXTENT_ATTENTION1_REGISTRATION.json) · [历史 Minimal-D 登记](../../QWEN_CURRENT_METHOD.json)
 
 带有固定正式登记 SHA 的历史研究脚本从其原提交或相应独立工作树复跑。三轴四臂实验使用 `46c68c2cc15a79d5b738f8bddeb4a0f96ae0de18`，Minimal-D 消融使用 `27149faffe3f9477f433d18cf701d6a4b1791a36`，按原默认登记读取 S5-pass 的研究可从 `37d9aee6f338bc0236cdd84c6ad4440e2d66159c` 启动。 [高度加二维原登记](../../studies/3eed_qwen_extent_height_only_20261122/REGISTRATION_HEIGHT_2D.json)
 

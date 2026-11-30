@@ -1,30 +1,28 @@
 # Qwen 单帧三维指代
 
-论文主方法为 **Lean Shared Extent**。冻结 Qwen3-VL 提供二维指代和度量几何先验。用 LiDAR 生成观测等价假设，在候选池内由单层关系 Attention 选择最终框。只训练源域 Verifier，新增 160,705 个可训练参数。
-
-[论文主方法登记](../QWEN_PAPER_METHOD.json) · [公开方法主表](../studies/3eed_lean_paper_20261129/MAIN_TABLE_ZH.md) · [论文实验](../studies/3eed_lean_paper_20261129/PAPER_EXPERIMENTS_ZH.md) · [执行清单](../studies/3eed_lean_paper_20261129/CHECKLIST_ZH.md)
+论文主方法为 **D4**。由冻结 Qwen3-VL-4B 提供目标二维框和三维先验，再以 LiDAR 深度窗选取物理支持，用双姿态与观测约束恢复三维框。 [正式登记](../QWEN_D4_METHOD.json) · [论文方法](../studies/3eed_d4_paper_20261130/METHOD_ZH.md) · [全量实验](../studies/3eed_tf2_soft_ground_20261130/REPORT_ZH.md)
 
 ## 推理入口
 
-[3EED 运行器](../tools/3eed_recovery/README.md) 的 `predict` 默认运行 `lean_shared_extent`。已有冻结 Qwen 回复时，可从仓库根目录运行：
+[3EED 运行器](../tools/3eed_recovery/README.md) 的 `predict` 默认运行 D4。已有冻结 Qwen 回复时，可从仓库根目录运行：
 
 ```python
 from pathlib import Path
 import sys
 
 sys.path.insert(0, "tools/3eed_recovery")
-from run_qwen_3eed import PAPER_REGISTRATION, read, registered_predictor, source_paths
+from run_qwen_3eed import D4_REGISTRATION, read, registered_predictor, source_paths
 
 source_paths(Path("../assets/upstream-3eed"))
-predict = registered_predictor(read(PAPER_REGISTRATION))
+predict = registered_predictor(read(D4_REGISTRATION))
 prediction = predict(frame, replies)
 ```
 
-`prediction["box"]` 返回原始 LiDAR 坐标中的 `[x, y, z, length, width, height, yaw]`。输出附有候选数、选择索引和当前读出状态。已归档入口可用 `--method extent-attention1`、`--method extent-anchor8`、`--method s5-pass` 或 `--method minimal-d` 回放。
+`prediction["box"]` 返回原始 LiDAR 坐标中的 `[x, y, z, length, width, height, yaw]`，缺失有效 3D 读出时返回 `None`。输出附有候选数、选中索引和读出状态。旧 TF2 可通过 `--method tf2` 运行，其余历史选项见运行器文档。
 
 ## 论文结果
 
-公开 3EED Val 共 9,694 条可用查询。Union 官方 Acc@25 / Acc@50 / mIoU 为 **62.63% / 27.77% / 33.31%**。完整四源矩阵、同查询外部重评与核心消融见[正式论文实验](../studies/3eed_lean_paper_20261129/PAPER_EXPERIMENTS_ZH.md)。
+D4 在 9,694 条可用 3EED Val 上的查询加权官方 Acc@25 / Acc@50 / mIoU 为 **57.86% / 26.33% / 31.32%**。这批 Val 已参与研发。 [分平台结果和配对区间](../studies/3eed_tf2_soft_ground_20261130/REPORT_ZH.md)
 
 ## 普通 Validation
 

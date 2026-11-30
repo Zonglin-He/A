@@ -1,0 +1,62 @@
+{
+  "method": "training_free_depth_window",
+  "display_name": "Training-Free Cross-Platform 3D Visual Grounding (D4)",
+  "variant": "D4",
+  "status": "paper_main_method",
+  "selected_by": "user",
+  "selected_on": "2026-11-30",
+  "model": {
+    "checkpoint": "Qwen/Qwen3-VL-4B-Instruct",
+    "revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+    "protocol": "studies/3eed_qwen_full_ordinary_validation_20261121/PROTOCOL.json"
+  },
+  "prediction_entry": {
+    "file": "studies/3eed_tf2_soft_ground_20261130/standalone_d4.py",
+    "sha256": "b429b9931e64bbcd31ed391be8cc31c2c1581ad016974d308c252fae6107a2df",
+    "function": "predict",
+    "kwargs": {}
+  },
+  "method_lock": {
+    "file": "studies/3eed_d4_paper_20261130/METHOD_LOCK.json",
+    "sha256": "7859a996f8188f5766de0cc8332a1701cb8a3f1b0b8bc9bb4b0c9fafca6de1ca"
+  },
+  "protocol": {
+    "file": "studies/3eed_tf2_soft_ground_20261130/PROTOCOL.json",
+    "sha256": "3401e00304775ae0e96ff0d7105f0d036cecfe81eb9f57dd88c5568b1bee0ded"
+  },
+  "new_trainable_parameters": 0,
+  "trainable_parameters": 0,
+  "training_steps": 0,
+  "standalone": true,
+  "source_models": 0,
+  "auxiliary_models": 0,
+  "evaluation": {
+    "queries": 9694,
+    "evaluator": "Released 3EED single-object evaluation",
+    "split": "Public 3EED Val, all available queries",
+    "development_recordings": true,
+    "official_percent": {
+      "acc25": 57.860532288013204,
+      "acc50": 26.325562203424802,
+      "miou": 31.32170150904379
+    },
+    "oriented_percent": {
+      "acc25": 52.857437590262016,
+      "acc50": 27.78007014648236,
+      "miou": 31.27531290588382
+    },
+    "report": "studies/3eed_tf2_soft_ground_20261130/REPORT_ZH.md",
+    "aggregate": {
+      "file": "studies/3eed_tf2_soft_ground_20261130/results.json",
+      "sha256": "3ee7b2cd37e8e6bb9b6023959c80b1eb921489f6d82486dac59b7f9c8f10b613"
+    },
+    "replay": {
+      "file": "studies/3eed_tf2_soft_ground_20261130/standalone-replay.json",
+      "sha256": "baa93c7b1703dcd944f02b3787d990372e8ba162ef1c420d4cf47885c780b319"
+    }
+  },
+  "historical_comparator": {
+    "file": "QWEN_TRAINING_FREE_METHOD.json",
+    "sha256": "b63d49980a593a45c38aedb63b6221319ef44459fcd1387b8a37a97f445e3a0f"
+  }
+}
