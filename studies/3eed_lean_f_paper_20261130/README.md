@@ -1,6 +1,6 @@
 # F 论文方法与复现
 
-[正式方法登记](../../QWEN_FINAL_METHOD.json)将 F 绑定到已验证的构框入口及四个源域权重。`predict --method paper` 加载 F 的 Union 核验器，`--verifier-source waymo|drone|quad` 切换至单源权重。输入格式、Qwen 运行环境及评分命令见 [3EED 运行器](../../tools/3eed_recovery/README.md)。
+[正式方法登记](../../QWEN_FINAL_METHOD.json)将 F 绑定到已验证的构框入口及四个源域权重。`predict --method learned-f` 加载 F 的 Union 核验器，`--verifier-source waymo|drone|quad` 切换至单源权重。输入格式、Qwen 运行环境及评分命令见 [3EED 运行器](../../tools/3eed_recovery/README.md)。
 
 取得 [F 封存资产](../3eed_lean_depth_fallback_20261130/README.md)及 [3EED 外部基线](../3eed_formal_external_20261129/README.md) 后，从仓库根目录按以下顺序运行。模型训练及预测需要 CUDA，几何缓存、外部同查询重评及离线评分使用 CPU。
 

@@ -1,30 +1,14 @@
 # Qwen 单帧三维指代
 
-论文主方法为 **Lean Shared Extent（F）**。冻结 Qwen3-VL 提供二维指代和三维先验。物理绑定优先使用 Fit-only 层次区域，未找到有效区域时使用深度窗。同一套 Qwen/PCA 朝向与共享观测区间构造候选，再由 160,705 参数的单层关系核验器直接选框。
+当前论文方法为 **Training-Free Cross-Platform 3D Visual Grounding（TF2）**。同一个冻结 Qwen3‑VL‑4B 提供二维框、三维先验及地面标记。三维区域先按窗内回波数平方除以总关联回波数选出一个实例。对该实例构造 Qwen 和 PCA 两个朝向，在观测约束区间内解析投影尺寸，再用共享的实测射线选框。任务特定参数和训练步数均为零。
 
-[论文主方法登记](QWEN_FINAL_METHOD.json) · [方法](studies/3eed_lean_f_paper_20261130/METHOD_ZH.md) · [外部方法主表](studies/3eed_lean_f_paper_20261130/MAIN_TABLE_ZH.md) · [消融报告](studies/3eed_lean_f_paper_20261130/REPORT_ZH.md)
+[当前方法登记](QWEN_TRAINING_FREE_METHOD.json) · [实验报告](studies/3eed_training_free_20261130/REPORT_ZH.md) · [运行方式](tools/3eed_recovery/README.md)
 
-## 推理入口
+## 推理入口与结果
 
-[3EED 运行器](tools/3eed_recovery/README.md) 的 `predict --method paper` 使用 F。默认加载 Union 核验器，可用 `--verifier-source waymo`、`drone` 或 `quad` 选择单源权重。已有两次冻结 Qwen 回复时，可从仓库根目录运行：
+`predict --method paper` 和 `predict --method training-free` 指向 TF2。运行器使用同一个 Qwen 权重执行既有两次指代读出以及地面点提示并捕获原生 Patch 视觉网格。输出框采用原始 LiDAR 坐标 `[x, y, z, length, width, height, yaw]`，每条查询最多两个姿态候选。
 
-```python
-from pathlib import Path
-import sys
-
-sys.path.insert(0, "tools/3eed_recovery")
-from run_qwen_3eed import FINAL_PAPER_REGISTRATION, read, registered_predictor, source_paths
-
-source_paths(Path("../assets/upstream-3eed"))
-predict = registered_predictor(read(FINAL_PAPER_REGISTRATION))
-prediction = predict(frame, replies)
-```
-
-`prediction["box"]` 返回原始 LiDAR 坐标中的 `[x, y, z, length, width, height, yaw]`。输出附候选数、选择索引和读出状态。`--method lean-d` 回放无深度窗回退消融。Lean A 与早期 Shared Extent 的研究材料留档。 [D 回退对照](studies/3eed_lean_depth_fallback_20261130/REPORT_ZH.md) · [Lean A 历史登记](QWEN_PAPER_METHOD.json) · [历史 Shared Extent](studies/3eed_shared_extent_table2_20261129/REPORT_ZH.md)
-
-## 论文结果
-
-在 9,694 条可用公开 Val 查询上，官方六方向零样本迁移等权 Acc@25 / Acc@50 / mIoU 为 **59.96% / 27.40% / 32.01%**。Union 按查询加权成绩为 **63.88% / 32.53% / 35.21%**。当前 Val 有项目研发曝光，独立确认待完成。 [四源训练矩阵和同查询外部重评](studies/3eed_lean_f_paper_20261130/MAIN_TABLE_ZH.md)
+在本轮 576 条 3EED Val 配对查询上，官方 Acc@25、Acc@50、mIoU 为 **65.45% / 27.26% / 34.16%**。三个平台各 192 条，录制已有研发曝光。F 的历史全量结果使用有源域监督的核验器和单独封存的模型，复放入口为 `predict --method learned-f`。 [F 历史登记](QWEN_FINAL_METHOD.json) · [F 的四源矩阵](studies/3eed_lean_f_paper_20261130/MAIN_TABLE_ZH.md)
 
 ## 历史射线加顶缩的 Ordinary Validation
 

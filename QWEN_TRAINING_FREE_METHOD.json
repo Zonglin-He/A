@@ -1,0 +1,44 @@
+{
+  "method": "training_free_observation_constrained",
+  "display_name": "Training-Free Cross-Platform 3D Visual Grounding",
+  "variant": "TF2",
+  "status": "paper_main_method",
+  "selected_by": "user",
+  "selected_on": "2026-11-30",
+  "model": {
+    "checkpoint": "Qwen/Qwen3-VL-4B-Instruct",
+    "revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+    "protocol": "studies/3eed_qwen_full_ordinary_validation_20261121/PROTOCOL.json"
+  },
+  "prediction_entry": {
+    "file": "studies/3eed_training_free_20261130/training_free_entry.py",
+    "sha256": "df2be91b9082ae3e67f4f4d4b03eff1b70896adabf4f0f3ee06db119311b15f3",
+    "function": "predict",
+    "auxiliary_function": "prepare_auxiliary",
+    "kwargs": {}
+  },
+  "method_lock": {
+    "file": "studies/3eed_training_free_20261130/METHOD_LOCK.json",
+    "sha256": "b6d75a15edc0043a970ac34996107b76481325ca4520c788138ccf94e20ede20"
+  },
+  "protocol": {
+    "file": "studies/3eed_training_free_20261130/PROTOCOL.json",
+    "sha256": "b3f1632e10e892d8f2401ca4d306b27d1d8ca5d75778ca2d5287dd2f665c4408"
+  },
+  "new_trainable_parameters": 0,
+  "trainable_parameters": 0,
+  "training_steps": 0,
+  "standalone": true,
+  "source_models": 0,
+  "auxiliary_models": 0,
+  "evaluation": {
+    "queries": 576,
+    "report": "studies/3eed_training_free_20261130/REPORT_ZH.md",
+    "development_recordings": true,
+    "evaluator": "Released 3EED single-object evaluation"
+  },
+  "historical_comparator": {
+    "file": "QWEN_FINAL_METHOD.json",
+    "sha256": "84a92cc29a1d09ff14e55b2b47b963c33a35967dddaace38e9643ec05524e923"
+  }
+}

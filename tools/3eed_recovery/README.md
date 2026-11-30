@@ -1,6 +1,6 @@
 # 新工作区运行 3EED Qwen 单帧指代
 
-本机工作区位于 `/home/administ/3eed`，研究代码位于 `qwen-3eed`。默认论文入口为 **Lean Shared Extent**。冻结 Qwen 提供二维指代与三维先验，LiDAR 产生观测等价候选，源域训练的关系核验器选择最终框。 [论文主方法登记](../../QWEN_FINAL_METHOD.json) · [正式结果](../../studies/3eed_lean_f_paper_20261130/MAIN_TABLE_ZH.md)
+本机工作区位于 `/home/administ/3eed`，研究代码位于 `qwen-3eed`。默认论文入口为 **Training-Free Cross-Platform 3D Visual Grounding（TF2）**。冻结 Qwen 提供二维、三维与地面读出，LiDAR 和解析几何完成物理区域选择与姿态恢复。 [当前登记](../../QWEN_TRAINING_FREE_METHOD.json) · [正式配对结果](../../studies/3eed_training_free_20261130/REPORT_ZH.md)
 
 ## 环境
 
@@ -48,7 +48,7 @@ unzip -n -q assets/archives/3eed_dataset.zip '3eed_dataset/*' -d assets/data
 
 模型目录的每个文件均由前端按 [MODEL.json](../../studies/3eed_frozen_qwen_metric_grounding_20261120/MODEL.json) 核对。数据集和模型来源为 [3EED 发布页](https://huggingface.co/datasets/RRRong/3EED/tree/129fe3cc45722423c917943a4480ba454eb352bd) 和 [Qwen 模型快照](https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct/tree/ebb281ec70b05090aa6165b016eac8ec08e71b17)。
 
-论文方法使用冻结 Qwen 和锁定的源域核验器。`--verifier-source` 可选 `waymo`、`drone`、`quad` 或 `union`，默认 Union。可用 `--verifier-weights /path/to/checkpoint.safetensors` 指定该源域权重的本地文件。运行器在加载 Qwen 前校验文件的 SHA-256。 [F 方法锁](../../studies/3eed_lean_f_paper_20261130/METHOD_LOCK.json)
+默认方法只加载冻结 Qwen 权重。历史 F 可由 `--method learned-f` 回放，`--verifier-source` 可选 `waymo`、`drone`、`quad` 或 `union`，默认 Union。历史核验器的本地权重可通过 `--verifier-weights` 指定，文件会在加载 Qwen 前校验 SHA-256。 [F 方法锁](../../studies/3eed_lean_f_paper_20261130/METHOD_LOCK.json)
 
 上游转换源码在 `assets/upstream-3eed`，固定在 `843a901f5367a6be5cc484b97c6ecad462961dfa`。复建时可从 [worldbench/3EED](https://github.com/worldbench/3EED/tree/843a901f5367a6be5cc484b97c6ecad462961dfa) 获取该提交并检出。
 
@@ -77,7 +77,7 @@ run_dir="$run_root/output"
 
 准备阶段通过公开账本中的匿名 UID 匹配 Ordinary Validation 原始帧槽位，按平台和路径排序，每个烟测帧取一条描述。保存到推理清单的内容只有图像、LiDAR、相机白名单字段、原始描述、相机视角、固定采样种子和 UID。评分命令先验证预测和清单的 SHA-256，再打开对应标注槽位。两个现有评分实现交叉检查直立有向 IoU，报告严格的 `>0.25`、`>0.50` 和 mIoU，汇总时平台等权。解析失败的预测计为零。
 
-默认 `predictions.json` 记录 `lean_shared_extent_hierarchy_pca_depth_fallback`，每条含两项 Qwen 读出、最终框、候选数量及选择索引。Qwen 每两条描述交错组批。`seal.json` 记录登记、清单及输入文件哈希。上面的 `score` 命令用于有向 IoU 烟测。论文使用 9,694 条可用 Val 的官方单目标评价。 [完整 3EED 评估](../../studies/3eed_lean_f_paper_20261130/MAIN_TABLE_ZH.md)
+默认 `predictions.json` 记录 `training_free_observation_constrained`、冻结的语义和地面读出、最终框、候选数量与选择索引。Qwen 的两项指代读出沿用原组批，每批的地面提示使用同一模型并捕获原生 Patch。`seal.json` 记录登记、清单与输入文件哈希。上面的 `score` 命令用于有向 IoU 烟测。官方 3EED 指标由独立的已封存面板评分。 [训练无关方案评估](../../studies/3eed_training_free_20261130/REPORT_ZH.md)
 
 用 `predict --method lean-d` 回放无深度窗回退消融。`--method lean-a` 与 `--method extent-attention1` 回放历史版本。`--method extent-anchor8`、`--method s5-pass` 和 `--method minimal-d` 分别回放其他封存入口。`prepare_ordinary.py --all` 准备历史 Ordinary Validation 账本的 9,310 条成员。原研究组批次序按各自协议及封存读取。 [历史 ExtentAttention1 登记](../../studies/3eed_s5_simplification_20261128/EXTENT_ATTENTION1_REGISTRATION.json) · [历史 Minimal-D 登记](../../QWEN_CURRENT_METHOD.json)
 

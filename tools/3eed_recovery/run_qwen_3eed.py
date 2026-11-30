@@ -29,6 +29,7 @@ ARMS = HISTORIC_ARMS  # Imported by historical study runners.
 REGISTRATION = ROOT / "QWEN_CURRENT_METHOD.json"
 PAPER_REGISTRATION = ROOT / "QWEN_PAPER_METHOD.json"
 FINAL_PAPER_REGISTRATION = ROOT / "QWEN_FINAL_METHOD.json"
+TRAINING_FREE_REGISTRATION = ROOT / "QWEN_TRAINING_FREE_METHOD.json"
 PAPER_CANDIDATE_REGISTRATION = ROOT / "QWEN_PAPER_CANDIDATE.json"
 S5_REGISTRATION = STUDIES / "3eed_minimal_verifier_20261128/S5_PASS_REGISTRATION.json"
 LIGHT_REGISTRATION = STUDIES / "3eed_s5_simplification_20261128/EXTENT_ANCHOR8_REGISTRATION.json"
@@ -39,6 +40,11 @@ PREDICTION_REGISTRATIONS = {
     "extent-anchor8": LIGHT_REGISTRATION,
     "s5-pass": S5_REGISTRATION, "minimal-d": REGISTRATION,
 }
+if FINAL_PAPER_REGISTRATION.exists():
+    PREDICTION_REGISTRATIONS["learned-f"] = FINAL_PAPER_REGISTRATION
+if TRAINING_FREE_REGISTRATION.exists():
+    PREDICTION_REGISTRATIONS.update(paper=TRAINING_FREE_REGISTRATION)
+    PREDICTION_REGISTRATIONS["training-free"] = TRAINING_FREE_REGISTRATION
 if PAPER_CANDIDATE_REGISTRATION.exists():
     PREDICTION_REGISTRATIONS["lean-d"] = PAPER_CANDIDATE_REGISTRATION
 INPUT_FIELDS = {"uid", "target", "text", "rgb", "points", "calibration", "suffix", "seed"}
@@ -144,6 +150,8 @@ def registered_predictor(method, *, verifier_weights=None, verifier_source=None)
     if "batch_function" in entry:
         reader.batch_predict = partial(getattr(module, entry["batch_function"]), **kwargs)
         reader.batch_size = entry["batch_size"]
+    if "auxiliary_function" in entry:
+        reader.prepare_auxiliary = getattr(module, entry["auxiliary_function"])
     return reader
 
 
@@ -246,11 +254,18 @@ def predict(args):
             group = frames[start:start + 2]
             jobs = [(frame, task) for frame in group for task in ("3d", "2d")]
             answers = qwen_predict(processor, model, limit, jobs)
+            auxiliary = current.prepare_auxiliary(processor, model, group) if hasattr(current, "prepare_auxiliary") else None
             for index, frame in enumerate(group):
                 replies = dict(zip(("3d", "2d"), answers[2*index:2*index + 2], strict=True))
                 if standalone:
+                    if auxiliary is not None:
+                        data = auxiliary[frame["rgb_sha"]]
+                        prediction = current(frame, replies, auxiliary=data)
+                        replies["ground"] = data[1]
+                    else:
+                        prediction = current(frame, replies)
                     rows.append(dict(uid=frame["uid"], target=frame["target"], replies=replies,
-                                     predictions={method["method"]: current(frame, replies)}))
+                                     predictions={method["method"]: prediction}))
                     continue
                 anchor = minimal_d(frame, replies)
                 predictions = (
