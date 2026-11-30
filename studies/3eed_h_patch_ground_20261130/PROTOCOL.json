@@ -1,0 +1,11 @@
+{
+  "panel": "Reuse the exact 576 Val queries (192 per platform), Qwen 2D and 3D outputs, Qwen patch grid, point ground prompts and calibrated original LiDAR from F-Patch and G. The Val panel has development exposure.",
+  "arms": {
+    "H0": "Replay F6 (G0) including its existing sparse-mark patch ground weights.",
+    "H1": "Use Qwen's native patch embeddings and cached sparse ground marks. Keep each marked patch as its own normalized positive prototype. For each image take the most similar marked patch. Require the strongest affinity to exceed the frame-wide median and the normalized LiDAR-derived non-ground prototype, when available. The non-ground prototype aggregates distinct projected low-cell patches at least three 0.20m terrain tolerances above the existing geometry-only plane, excluding marked patches. Always retain marked patches. Lift the binary patch field to the original weighted terrain estimator. Failed fits or no ground marks fall back to exact H0.",
+    "H2": "Replay G3 geometry. The already cached WeVisOne ground mask is an experimental control. No target mask is consumed."
+  },
+  "invariants": "Full valid projected returns, shared evidence roles, original F6 sampled scene, calibration and patch projection, original F6 target rectangle, prior, patch edges, geometry hypothesis generation, up to 18 candidates and visual feature readout. H1 changes only which scene points are eligible to guide the existing ground-plane fit. It has no new inference call, model, fitted weights, or verifier training.",
+  "verifiers": "Reuse the four G0 ExtentAttention checkpoints from G with a fixed argmax: Union and each official source-only training/calibration. Compare identical weights per source for H0, H1 and H2. Verify archived H0 selections across four settings and H2 Union across all queries before reading target labels.",
+  "evaluation": "Official Acc@25, Acc@50, mIoU, oriented IoU, within-pool candidate Oracle, per-platform Union and six off-diagonal single-source directions with equal-weight macro average. Report recording-paired 95% bootstrap intervals, including macro transfer intervals that jointly resample both source models within each target recording. Ground counts describe availability and coverage, with no claim of ground segmentation accuracy. Do not modify the registered F method or choose H1 settings on Val."
+}
