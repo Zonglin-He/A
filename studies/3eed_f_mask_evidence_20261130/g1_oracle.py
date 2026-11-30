@@ -95,6 +95,7 @@ def main():
                 original=min((float(np.linalg.norm(np.asarray(b[:3])-center)) for b in a['arms']['F5']['boxes'] if b is not None),default=None)
                 best=min(case['centers']) if case['applied'] else original
                 private.append(dict(uid=case['uid'],used=case['applied'],returns=case['returns'],boxes=case['boxes'],chosen=chosen,
+                                    g0_candidates=len(a['arms']['F5']['boxes']),g1_candidates=len(case['boxes']),
                                     g0_best_center=original,g1_best_center=best,**metrics))
             write(OUT/f'oracle-{p}-private.json',private)
             all_rows[p]=private
@@ -118,7 +119,8 @@ def main():
                      conditional_oracle={key:float(np.mean([r['official'][key] for r in used])*100) for key in names[:3]} if used else {},
                      paired_center_n=len(centers),center_median={g:float(np.median([r[g+'_best_center'] for r in centers])) for g in ('g0','g1')} if centers else {},
                      private_sha=digest(OUT/f'oracle-{p}-private.json'))
-    result=dict(mode='offline GT-membership only',model=digest(weight),roster=panel,n=sum(map(len,all_rows.values())),
+    counts={k:float(np.mean([r[k+'_candidates'] for rows in all_rows.values() for r in rows])) for k in ('g0','g1')}
+    result=dict(mode='offline GT-membership only',model=digest(weight),roster=panel,n=sum(map(len,all_rows.values())),average_candidates=counts,
                 metrics=sheet,paired_g1_minus_g0_ci95=pairs,platforms=by_p,protocol=digest(HERE/'PROTOCOL.json'))
     write(OUT/'g1-results.json',result)
     print(result['metrics']['official']['g1']['pooled'],flush=True)

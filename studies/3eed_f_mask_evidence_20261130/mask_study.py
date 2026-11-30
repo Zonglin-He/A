@@ -169,13 +169,21 @@ def load_bank(p, split):
     return metadata, fields
 
 
+def source_geometry_guard(event, args):
+    if event != "open" or not isinstance(args[0], (str, bytes, Path)):
+        return
+    path = Path(os.path.abspath(os.fsdecode(args[0])))
+    in_study = any(path.is_relative_to(root) for root in (OUT, TABLE, PATCH_OUT))
+    if in_study and any(Path(part).stem.endswith("-val") or part == "predictions" for part in path.parts):
+        raise PermissionError(f"Target data unavailable to source bank workers: {path}")
+
+
 def banks(split, workers):
     lock()
     roster, _ = fixed()
     source = split == "train"
     if source:
-        from fallback_study import trainer
-        trainer.install_source_guard(OUT,TABLE,PATCH_OUT)
+        sys.addaudithook(source_geometry_guard)
     else:
         sys.addaudithook(common.blind)
     from qwen_cache import get_replies,input_key
