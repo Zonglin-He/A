@@ -1,0 +1,133 @@
+{
+  "status": "primary_research_candidate",
+  "variant": "P4",
+  "registered_on": "2026-11-30",
+  "display_name": "Two-Yaw Symmetric Six-Face Reconstruction",
+  "decision": {
+    "selection": "User selected the measured Symmetric Loss + w/o Ray Residual + Two Yaws combination.",
+    "supersedes_as_primary_research_candidate": "P3",
+    "parent_retained_as_frozen_paired_control": true,
+    "basis": "Simpler unified geometric objective and reduced CPU reconstruction cost on the 3EED development panel."
+  },
+  "entry": {
+    "file": "studies/3eed_p3_reconstruction_ablation_20261130/p4_predict.py",
+    "sha256": "050961b46c1946524fbe30f26488f8f892389cc6506609b939d8162238dc4200",
+    "function": "predict",
+    "input": "frame, cached Qwen replies",
+    "nominal_size_prior_factor": 1.0
+  },
+  "method_and_decision_notes": {
+    "file": "studies/3eed_p3_reconstruction_ablation_20261130/CANDIDATE_P4_ZH.md",
+    "sha256": "e8fd30edc3fe27178223579805484d11d59301a360f1a206d5f60b0ca60b5bb0"
+  },
+  "parent_candidate": {
+    "file": "QWEN_P3_CANDIDATE.json",
+    "sha256": "aef04d784e02fe499fb0ea56642b9d1780b8877e3b456fc4d2b26060be5356d1"
+  },
+  "dependency_pins": [
+    {
+      "file": "studies/3eed_p3_reconstruction_ablation_20261130/reconstruction.py",
+      "sha256": "a92ad351d737b949e335a12221bb13678edc8e47ccc643d1522d50f4e3b9a512"
+    },
+    {
+      "file": "studies/3eed_p3_no_ground_anchor_20261130/p3_predict.py",
+      "sha256": "1cd13dfb110fe34a3f89a846b1b003a9a43d2ad5104c67eaeb508d94466076bc"
+    },
+    {
+      "file": "studies/3eed_p2_simplified_20261130/p2_predict.py",
+      "sha256": "57e9052678f667567075a00651dbb6ab115aa8b3583f3614e20934103bf8b87d"
+    },
+    {
+      "file": "studies/3eed_p_geometry_diagnosis_20261130/p_reconstruction.py",
+      "sha256": "7d881c0005e0288d7701d76fe8ca6bccd2347babb76555379078bce5bfd0a0de"
+    },
+    {
+      "file": "studies/3eed_reliability_fusion_20261130/fusion.py",
+      "sha256": "409af1cc44484a26ffef015cd203832a154df5882504a888a37af4c062deab42"
+    },
+    {
+      "file": "studies/3eed_six_face_qp_20261130/six_face.py",
+      "sha256": "c710f7b73b09078e1bd645ed2879869254109dd4a5df2776cf7f52d10d2753e9"
+    },
+    {
+      "file": "studies/3eed_evidence_centric_20261130/reconstruct.py",
+      "sha256": "f6910888bf216643073f71f488f0a150c3be4c6179e88cfa04b18332be1076ab"
+    }
+  ],
+  "qwen_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+  "extra_model_calls": 0,
+  "new_model_parameters": 0,
+  "training_steps": 0,
+  "geometry": {
+    "binding": [
+      "Qwen 2D ROI",
+      "ground filtering",
+      "weighted depth KDE",
+      "MAD trimming"
+    ],
+    "hard_constraint": "Retain the quantile envelope for the selected LiDAR support, evaluated for each yaw.",
+    "reconstruction_objective": [
+      "Symmetric RGB visual frustum residual",
+      "VLM size prior",
+      "Weak center regularizer"
+    ],
+    "solver": "One bounded linear least squares solve (BVLS) per yaw",
+    "yaw_candidates": [
+      "Qwen",
+      "horizontal PCA"
+    ],
+    "yaw_ranking": "Minimum normalized fit residual among the valid fitted candidates",
+    "ray_residual": false,
+    "fallback": "Inherited P3 validity checks and original Qwen box or missing prediction"
+  },
+  "evidence": {
+    "dataset": "3EED Val, original 1.00x Qwen size prior",
+    "data_exposure": "Development panel used previously",
+    "external_validation": "Pending",
+    "verification": {
+      "file": "studies/3eed_p3_reconstruction_ablation_20261130/p4-verification.json",
+      "sha256": "6249ba67607a9ac752bed671cdbe5a5e80d413e3a7d9b4846297f85b8ceae4ed"
+    },
+    "ablation_report": {
+      "file": "studies/3eed_p3_reconstruction_ablation_20261130/REPORT_ZH.md",
+      "sha256": "9884a4a3e0021acf867ac3587d67a475006f21493e66ddcaed9d345810b85bed"
+    },
+    "ablation_results": {
+      "file": "studies/3eed_p3_reconstruction_ablation_20261130/results.json",
+      "sha256": "01b84ec6894ca8062121e81fe4b1aa06fac51f969294605e54b928670dd497b1"
+    },
+    "timing": {
+      "file": "studies/3eed_p3_reconstruction_ablation_20261130/timing.json",
+      "sha256": "639a33c17013b62956e20679e98a62cdc550e13760c4d4d780fc18f0e223fa70"
+    },
+    "scored_variant": "joint_two",
+    "queries": 9694,
+    "missing_predictions": 209,
+    "official_percent": {
+      "acc25": 65.0814937074479,
+      "acc50": 27.924489374871055,
+      "miou": 33.02422338588568
+    },
+    "paired_difference_from_p3": {
+      "acc50": {
+        "pp": -0.6602021869197442,
+        "ci95": [
+          -2.531835725204325,
+          0.8967901104270516
+        ]
+      },
+      "miou": {
+        "pp": -0.42947249614888094,
+        "ci95": [
+          -1.2426323978419076,
+          0.440456509135038
+        ]
+      }
+    },
+    "timing_cache_cpu_ms": {
+      "total_ms": 12.399398000000001,
+      "backend_ms": 1.767382,
+      "total_p90_ms": 16.572206299999998
+    }
+  }
+}
