@@ -2,24 +2,25 @@
   "status": "primary_research_candidate",
   "variant": "P4",
   "registered_on": "2026-11-30",
-  "display_name": "Two-Yaw Symmetric Six-Face Reconstruction with Min–Max LiDAR Enclosure",
+  "display_name": "Two-Yaw Unweighted Six-Face Reconstruction with Min–Max LiDAR Enclosure",
   "decision": {
     "selection": "User selected the measured Symmetric Loss + w/o Ray Residual + Two Yaws combination.",
     "supersedes_as_primary_research_candidate": "P3",
     "parent_retained_as_frozen_paired_control": true,
-    "basis": "Simpler unified geometric objective and reduced CPU reconstruction cost on the 3EED development panel.",
-    "current_envelope_selection": "User selected the selected-point min/max enclosure, with both soft constraints retained."
+    "basis": "Simpler two-term objective and paired results on the previously used 3EED Val development panel.",
+    "current_envelope_selection": "User selected the selected-point min/max enclosure, with both soft constraints retained.",
+    "current_objective_selection": "User selected unit-weight L2 for the image and size residuals, with the center regularizer removed."
   },
   "entry": {
-    "file": "studies/3eed_p4_evidence_constraints_20261201/p4_minmax_predict.py",
-    "sha256": "7a91d5e5d0d5f14f2dadad35b0f088ff93dc85327f8e90d074229106c64af171",
+    "file": "studies/3eed_p4_norm_ablation_20261201/p4_predict.py",
+    "sha256": "204060fbf2e6a766e1e33ba75bfe0678e491a282695541e0d3941ed83851e541",
     "function": "predict",
     "input": "frame, cached Qwen replies",
     "nominal_size_prior_factor": 1.0
   },
   "method_and_decision_notes": {
-    "file": "studies/3eed_p4_evidence_constraints_20261201/CANDIDATE_P4_MINMAX_ZH.md",
-    "sha256": "651044402eeec69a4b69f140b8d1c4eb285c8fb68f42f2f24720fcfad20c41fd"
+    "file": "studies/3eed_p4_norm_ablation_20261201/CANDIDATE_ZH.md",
+    "sha256": "ac11e6db58357fce9a9777c6bef8bffbc48e6ae84096a5e3e73974edaf5cf66c"
   },
   "parent_candidate": {
     "file": "QWEN_P3_CANDIDATE.json",
@@ -53,6 +54,18 @@
     {
       "file": "studies/3eed_evidence_centric_20261130/reconstruct.py",
       "sha256": "f6910888bf216643073f71f488f0a150c3be4c6179e88cfa04b18332be1076ab"
+    },
+    {
+      "file": "studies/3eed_p4_norm_ablation_20261201/norm_ablation.py",
+      "sha256": "066c6248fdcf6ae75d4e7b7e2bbdb99c978e2ffb44e66817ed84ef61abd86c8a"
+    },
+    {
+      "file": "studies/3eed_p4_evidence_constraints_20261201/p4_minmax_predict.py",
+      "sha256": "7a91d5e5d0d5f14f2dadad35b0f088ff93dc85327f8e90d074229106c64af171"
+    },
+    {
+      "file": "studies/3eed_p4_evidence_constraints_20261201/constraint_variants.py",
+      "sha256": "2bfc6f2c8776db3159769534370ddc02672687798d9160e435797e0adc8da208"
     }
   ],
   "qwen_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
@@ -68,53 +81,64 @@
     ],
     "hard_constraint": "The fitted box contains the axiswise minimum and maximum of the selected LiDAR returns at each candidate yaw.",
     "reconstruction_objective": [
-      "Symmetric RGB visual frustum residual",
-      "VLM size prior",
-      "Weak center regularizer anchored to the min–max midpoint"
+      "Squared L2 norm of signed image frustum-plane distances in metres",
+      "Squared L2 norm of VLM side-length errors in metres"
     ],
     "solver": "One bounded linear least squares solve (BVLS) per yaw",
     "yaw_candidates": [
       "Qwen",
       "horizontal PCA"
     ],
-    "yaw_ranking": "Minimum normalized fit residual among the valid fitted candidates",
+    "yaw_ranking": "Minimum unit-weight reconstruction objective among valid fitted candidates",
     "ray_residual": false,
-    "fallback": "Inherited P3 validity checks and original Qwen box or missing prediction"
+    "fallback": "Inherited P3 validity checks and original Qwen box or missing prediction",
+    "center_regularization": false
   },
   "evidence": {
     "dataset": "3EED Val, original 1.00x Qwen size prior",
     "data_exposure": "Development panel used previously",
     "external_validation": "Pending",
     "verification": {
-      "file": "studies/3eed_p4_evidence_constraints_20261201/p4-minmax-verification.json",
-      "sha256": "b85b0396e11071d6199b6130fc28102ce07cd75879b36574fde573bb71002ea3"
+      "file": "studies/3eed_p4_norm_ablation_20261201/p4-verification.json",
+      "sha256": "990eb2def355baea9b89b0ea1ddcea1d6bda587540479dc7c63a9754632bc42f"
     },
     "ablation_report": {
-      "file": "studies/3eed_p4_evidence_constraints_20261201/MINMAX_DIAGNOSIS_ZH.md",
-      "sha256": "e5ae1dac84be52b61536bfe36a91cea90557c08c5ee1c4715f916fa766b7ee1a"
+      "file": "studies/3eed_p4_norm_ablation_20261201/REPORT_ZH.md",
+      "sha256": "ef73ff131634bbeaac98dfb53a9cfcb640536c11fd164e75d9b11871591566e4"
     },
     "ablation_results": {
-      "file": "studies/3eed_p4_evidence_constraints_20261201/pure-minmax-results.json",
-      "sha256": "7bba6cc0d824c92798ddf433e84278bc4678f6744ed6f51cd334dfc3752ace7f"
+      "file": "studies/3eed_p4_norm_ablation_20261201/results.json",
+      "sha256": "bdcc849ede929c619fd78ee377bb93dbb8c3772e146900829ae08b60de6b0b83"
     },
-    "scored_variant": "pure_minmax",
+    "scored_variant": "plain_no_center",
     "queries": 9694,
     "missing_predictions": 209,
     "official_percent": {
-      "acc25": 64.59665772642872,
-      "acc50": 29.244893748710542,
-      "miou": 33.31534701483173
+      "acc25": 65.3187538683722,
+      "acc50": 32.607798638332994,
+      "miou": 34.926366173710036
     },
-    "paired_miou_difference_from_quantile_p4": {
-      "pp": 0.2911236289460519,
+    "paired_miou_difference_from_weighted_p4": {
+      "pp": 1.611019158878308,
       "ci95": [
-        -0.12110413810235389,
-        1.031709042742516
+        1.0701563970149426,
+        2.0749730600820495
+      ]
+    },
+    "paired_acc50_difference_from_weighted_p4": {
+      "pp": 3.362904889622447,
+      "ci95": [
+        1.885389328871322,
+        4.552645014525876
       ]
     }
   },
   "updated_on": "2026-12-01",
   "previous_p4": {
+    "file": "QWEN_P4_WEIGHTED_MINMAX_CANDIDATE.json",
+    "sha256": "23d25186d0a80c8f509cd1a26c8cacf310f23d6a609747a949a3072a7b9ce9e2"
+  },
+  "quantile_p4_archive": {
     "file": "QWEN_P4_QUANTILE_CANDIDATE.json",
     "sha256": "53865cf0fcfd995922222cc6293a03123f488fdc31effe9131549edf7a863656"
   }

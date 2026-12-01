@@ -16,6 +16,8 @@
 
 ## 三个真实查询
 
+图中 P4 为归档的加权 min–max 版本。[版本登记](../../QWEN_P4_WEIGHTED_MINMAX_CANDIDATE.json)
+
 左图显示拍摄图像和投影后的选中回波。中、右图以标注框为坐标参考，在相同尺度上展示原始框和 P4 框。两种框使用原选中点。图中百分比表示预测框体积除以标注框体积。案例按可读性和重建改善筛选，全量频率使用上表的查询分母。
 
 | 平台与现象 | 原始点云框 | P4 |
@@ -32,5 +34,5 @@
 
 ```bash
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
-../.venv/bin/python studies/3eed_p4_evidence_constraints_20261201/audit_raw_box_failures.py
+../.venv/bin/python studies/3eed_p4_norm_ablation_20261201/replay_weighted_p4.py audit
 ```
